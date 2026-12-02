@@ -1,0 +1,4 @@
+group 15 val: 1226 capped events, pool 9178, answer in pool 99.5%
+group 40 val: 1433 capped events, pool 4912, answer in pool 99.6%
+config: {'model': 'openai/clip-vit-large-patch14', 'N': 10, 'H': 5, 'h': 50, 'v2': 60, 'p': 10, 'tuned_on': 'val', 'tuned_at': '2026-11-30T14:03:58'}
+done val

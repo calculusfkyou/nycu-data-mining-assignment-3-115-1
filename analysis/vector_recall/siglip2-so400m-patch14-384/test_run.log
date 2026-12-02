@@ -1,0 +1,1 @@
+test run at 2026-11-30T14:51:31 with {'model': 'siglip2-so400m-patch14-384', 'N': 3, 'H': 5, 'h': 50, 'v2': 60, 'p': 10, 'tuned_on': 'val', 'tuned_at': '2026-11-30T14:50:54'}

@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+group 15 val: 1226 capped events, pool 9178, answer in pool 99.5%
+group 40 val: 1433 capped events, pool 4912, answer in pool 99.6%
+config: {'model': 'siglip2-ctx-L0', 'N': 3, 'H': 5, 'h': 50, 'v2': 50, 'p': 10, 'tuned_on': 'val', 'tuned_at': '2026-11-30T19:38:13'}
+done val

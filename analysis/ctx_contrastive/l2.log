@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+D:\dataMining\work3\scripts\vec\encoders.py:116: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:836.)
+  self.logit_scale_init = float(full.logit_scale.exp())
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+L2 {'epoch': 0, 'train_loss': '', 'val_r100_g15': 0.0131, 'val_r100_g40': 0.0167, 'val_r100_avg': np.float64(0.0149), 'logit_scale': 109.89}
+L2 {'epoch': 1, 'train_loss': 8.3327, 'val_r100_g15': 0.053, 'val_r100_g40': 0.06, 'val_r100_avg': 0.0565, 'logit_scale': 89.93}
+L2 {'epoch': 2, 'train_loss': 8.0075, 'val_r100_g15': 0.0506, 'val_r100_g40': 0.0614, 'val_r100_avg': 0.056, 'logit_scale': 82.29}
+L2 {'epoch': 3, 'train_loss': 7.7832, 'val_r100_g15': 0.0489, 'val_r100_g40': 0.0621, 'val_r100_avg': 0.0555, 'logit_scale': 80.35}
+saved D:\dataMining\work3\models\ctx_ft\L2 {'name': 'L2', 'variant': 'L2', 'N': 5, 'cap': 0, 'seed': 0, 'batch': 64, 'lr_head': 0.001, 'lr_text': 1e-05, 'unfreeze': 4, 'max_epochs': 10, 'patience': 2, 'weight_decay': 0.01, 'loss': 'softmax CE over the group train pool, learnable temperature', 'base_model': 'siglip2-so400m-patch14-384', 'image_vectors': 'embeddings/siglip2-so400m-patch14-384_img.npy', 'pairs_file': 'data\\ctx_pairs\\train_pairs.jsonl', 'pairs_sha256': 'd878b17619c464188bf8e655d5f52774ecd773d7248c0ba568c72a025a707434', 'n_pairs': 47285, 'best_epoch': 1, 'val_r100': {'15': 0.053, '40': 0.06}, 'val_r100_avg': 0.0565, 'logit_scale': 89.93, 'train_sample_r100': 0.226, 'train_sample_random': 0.0189, 'trained_at': '2026-11-30T19:32:22'}

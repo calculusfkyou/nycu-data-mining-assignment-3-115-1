@@ -1,0 +1,1 @@
+test run at 2026-11-30T14:07:05 with {'model': 'openai/clip-vit-large-patch14', 'N': 10, 'H': 5, 'h': 50, 'v2': 60, 'p': 10, 'tuned_on': 'val', 'tuned_at': '2026-11-30T14:03:58'}

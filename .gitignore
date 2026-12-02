@@ -1,2 +1,5 @@
 .venv/
 data/
+models/
+embeddings/
+__pycache__/

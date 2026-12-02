@@ -1,0 +1,57 @@
+# 圖片向量召回程式
+
+對應 [執行計畫](../../docs/dm3_vector_recall_plan.md)。所有指令都在 `work3/` 底下執行。
+
+## 環境
+
+- 虛擬環境：`work3/.venv`（Python 3.9.1；套件版本見 `work3/requirements-vec.txt`）
+- 模型：`work3/models/`。執行前請設定以下環境變數，模型才會從本地讀取、不連網：
+
+```bash
+export HF_HOME=D:/dataMining/work3/models
+export HF_HUB_OFFLINE=1
+```
+
+PowerShell：
+
+```powershell
+$env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
+```
+
+## 執行順序
+
+| 階段 | 指令 | 產出 |
+|---|---|---|
+| 1 下載 | `python -I scripts/vec/download_parallel.py data/u-sticker/zips 24 u-sticker.z01 u-sticker.z02 u-sticker.z03 u-sticker.z04 u-sticker.z05 u-sticker.z06 u-sticker-patch.zip` | `data/u-sticker/zips/` |
+| 1 解壓 | `python -I scripts/vec/extract_stickers.py data/u-sticker 15 40` | `needed_stickers.csv`、`images/`、`missing_stickers.csv` |
+| 1 取幀 | `.venv/Scripts/python scripts/vec/make_frames.py data/u-sticker` | `frames/` |
+| 2 向量化 | `.venv/Scripts/python scripts/vec/embed_images.py data/u-sticker embeddings` | `embeddings/clip-vit-large-patch14_img.npy`、`_img_index.csv` |
+| 3 val | `.venv/Scripts/python scripts/vec/recall_vec.py val 15 40` | `configs/vec_recall.json`、`analysis/vector_recall/val_*.csv` |
+| 4 test | `.venv/Scripts/python scripts/vec/recall_vec.py test 15 40`（只能跑一次，已有結果會拒絕執行） | `analysis/vector_recall/test_*.csv`、`test_run.log` |
+
+## 階段 5：其他模型
+
+模型放在 `work3/models/siglip2-so400m-patch14-384/`、`work3/models/Qwen3-VL-Embedding-2B/`（另需 `qwen-vl-utils`、`torchvision`，已記錄在 `requirements-vec.txt`）。`--model` 可選 `siglip2`、`qwen3vl`（動態貼圖取中間一幀）、`qwen3vl-mf`（動態貼圖取 8 幀當影片）。
+
+| 步驟 | 指令 | 產出 |
+|---|---|---|
+| 8 幀 | `.venv/Scripts/python scripts/vec/make_frames8.py data/u-sticker` | `data/u-sticker/frames8/<貼圖>/0..7.png` |
+| 向量化 | `.venv/Scripts/python scripts/vec/embed_images.py data/u-sticker embeddings <model>`（`qwen3vl-mf` 要先跑 `qwen3vl`） | `embeddings/<tag>_img.npy` |
+| 抽樣檢查 | `.venv/Scripts/python scripts/vec/stage2_analysis.py 15 40 --model <model>` | `reports/vec_stage2_neardup_<tag>.md`、`reports/vec_stage2_samples/<tag>/` |
+| val | `.venv/Scripts/python scripts/vec/recall_vec.py val 15 40 --model <model>` | `configs/vec_recall_<tag>.json`、`analysis/vector_recall/<tag>/val_*.csv` |
+| test | `.venv/Scripts/python scripts/vec/recall_vec.py test 15 40 --model <model>`（只能跑一次） | `analysis/vector_recall/<tag>/test_*.csv` |
+| 比較 | `.venv/Scripts/python scripts/vec/compare_models.py test 100` | 印出各模型的 Recall@100 |
+
+## 對話找貼圖（V1）對比學習微調
+
+對應 [執行計畫](../../docs/dm3_ctx_contrastive_plan.md)。圖片向量沿用 SigLIP 2 的 `embeddings/siglip2-so400m-patch14-384_img.npy`，只訓練文字端。前文清理規則在 `ctx_clean.py`，訓練和評估共用。
+
+| 步驟 | 指令 | 產出 |
+|---|---|---|
+| 訓練配對 | `.venv/Scripts/python scripts/vec/build_ctx_pairs.py 15 40` | `data/ctx_pairs/{bots.json, train_pairs.jsonl, train_pool_g*.csv}`、`reports/ctx_clean_rules.md` |
+| L1（6 組） | `.venv/Scripts/python scripts/vec/train_ctx.py l1grid` | `models/ctx_ft/L1_N*_cap*/`、選出的 `models/ctx_ft/L1/`、`analysis/ctx_contrastive/l1_grid.csv` |
+| L2 | `.venv/Scripts/python scripts/vec/train_ctx.py l2`（沿用 L1 選出的 N 和上限） | `models/ctx_ft/L2/` |
+| val | `.venv/Scripts/python scripts/vec/recall_vec.py val 15 40 --model siglip2-ctx-L0`（L1、L2 同理） | `analysis/vector_recall/siglip2-ctx-L*/`、`configs/vec_recall_siglip2-ctx-L*.json` |
+| test | `.venv/Scripts/python scripts/vec/recall_vec.py test 15 40 --model <選出的版本>`（只能跑一次） | `analysis/vector_recall/<版本>/test_*.csv` |
+
+每個版本的資料夾 `models/ctx_ft/<版本>/` 裡有：權重 `head.pt`（L2 另有 `text_layers.pt`）、`config.json`（seed、超參數、訓練配對檔的 SHA256、被保留的 epoch）、`train_log.csv`（每個 epoch 的 train loss 和 val V1 Recall@100）。

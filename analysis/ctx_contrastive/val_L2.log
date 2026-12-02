@@ -1,0 +1,9 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+D:\dataMining\work3\scripts\vec\encoders.py:116: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:836.)
+  self.logit_scale_init = float(full.logit_scale.exp())
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+group 15 val: 1226 capped events, pool 9178, answer in pool 99.5%
+group 40 val: 1433 capped events, pool 4912, answer in pool 99.6%
+config: {'model': 'siglip2-ctx-L2', 'N': 10, 'H': 5, 'h': 50, 'v2': 60, 'p': 10, 'tuned_on': 'val', 'tuned_at': '2026-11-30T19:39:53'}
+done val

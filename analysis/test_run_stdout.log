@@ -1,0 +1,3 @@
+group 15 test: 1214 capped events, pool 9178, answer in pool 99.7%
+group 40 test: 1311 capped events, pool 4912, answer in pool 100.0%
+done test

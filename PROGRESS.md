@@ -84,6 +84,7 @@
 ## 5. 這個分支裡有什麼
 
 ```
+dataset/     資料集來源、引用、原始檔 hash，以及兩群的貼圖傳送紀錄、val/test 題目、貼圖清單（CSV）
 docs/        計畫、驗收標準、確認清單、各輪結果報告（dm3_*.md）
 scripts/     全部程式；scripts/vec/README.md 有每一步的執行指令
 configs/     各模型在 val 調出的參數（vec_recall_*.json）
@@ -92,6 +93,6 @@ reports/     各階段的驗收報告、例子和縮圖
 requirements-vec.txt   Python 套件版本
 ```
 
-**沒有放進來的**（太大，都在 `.gitignore`）：原始資料 `data/`（33 GB，從 Hugging Face 下載）、模型 `models/`（18 GB）、貼圖向量 `embeddings/`（279 MB）。要重跑的話，照 `scripts/vec/README.md` 的順序從下載開始，或跟我拿向量檔。
+**沒有放進來的**（太大，都在 `.gitignore`）：原始資料 `data/`（33 GB，從 Hugging Face 下載）、模型 `models/`（18 GB）、貼圖向量 `embeddings/`（279 MB）。要確認用了哪些資料，看 [dataset/README.md](dataset/README.md)：原始檔都有和 Hugging Face 紀錄比對過的 hash，兩群的每一則貼圖訊息、每一道評估題目也都列成 CSV。要重跑的話，照 `scripts/vec/README.md` 的順序從下載開始，或跟我拿向量檔。
 
 注意：程式預設在 repo 根目錄執行，`scripts/vec/README.md` 裡的 `HF_HOME` 是我電腦上的路徑，要改成自己的。

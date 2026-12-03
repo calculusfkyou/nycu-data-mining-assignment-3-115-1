@@ -1,10 +1,14 @@
 """Collect every experiment's Recall numbers into one markdown file (RESULTS.md).
 
 Usage (from the repo root): python scripts/results_table.py [out=RESULTS.md]
-Reads analysis/vector_recall/*/{val,test}_summary.csv and analysis/llm_query/pilot_summary.csv; computes nothing new.
+Reads analysis/vector_recall/*/{val,test}_summary.csv, analysis/llm_query/pilot_summary.csv and
+analysis/personal/*.csv (through scripts/vec/personal_report.py); computes nothing new.
 """
 import csv, json, sys
 from pathlib import Path
+
+sys.path.insert(0, 'scripts/vec')
+import personal_report as pr  # noqa: E402  personal-round tables, same csv readers as the result report
 
 VR = Path('analysis/vector_recall')
 # (label, folder, methods to show); A (ID only) is the same in every folder and shown once
@@ -72,11 +76,53 @@ def pilot_table():
     return '\n'.join(out)
 
 
+PERSONAL = [
+    ('MostPop', '群組前 30 天熱門'), ('UserFreq', '使用者完整歷史依次數'), ('A_id', 'A 只用 ID（上一輪）'),
+    ('V2', 'V2 歷史找相似圖（上一輪）'), ('D_mixed', 'D 混合（上一輪）'),
+    ('A+', 'A+ 完整歷史 + 時間衰減'), ('D_A+', 'D，歷史換成 A+'),
+    ('V2-k', 'V2-k 多興趣視覺池'), ('S(alpha=4)', 'S 個人向量偏移前文向量'), ('F(L1,lambda=0.1)', 'F V2-k + 前文分數融合'),
+    ('D+', 'D+ 混合（A+、V2-k）'), ('final', '最終：D+ + LightGBM 重排'),
+]
+
+
+def personal_table(split):
+    get = pr.test if split == 'test' else pr.val
+    sig = load(VR / 'siglip2-so400m-patch14-384' / f'{split}_summary.csv')
+    for m in ('A_id', 'D_mixed'):  # the personal round reproduces last round's A and D exactly
+        for g in (15, 40):
+            for k, mt in ((10, 'R@10'), (100, 'R@100')):
+                assert abs(float(sig[(g, m, 'all', k)]['recall']) - float(get(m, g, 'all')[mt])) < 1e-4, (split, m, g, k)
+    out = ['| 方法 | ' + ' | '.join(f'{g} {h}' for g in (15, 40) for h in ('R@10', 'R@100', 'NDCG@10', 'MRR', '沒傳過 R@100')) + ' |',
+           '|' + '---|' * 11]
+    for m, lab in PERSONAL:
+        out.append(f'| {lab} | ' + ' | '.join(
+            ' | '.join(pr.pct(get(m, g, 'all')[mt]) for mt in pr.MET) + ' | ' + pr.pct(get(m, g, 'new_to_user')['R@100'])
+            for g in (15, 40)) + ' |')
+    return '\n'.join(out)
+
+
+def personal_params():
+    c = json.loads(Path('configs/personal.json').read_text(encoding='utf-8'))
+    s1, s2, s3 = c['stage1'], c['stage2'], c['stage3']
+    assert all(x['tuned_on'] == 'val' for x in (s1, s2, s3))
+    alpha = Path('analysis/personal/test_run.log').read_text(encoding='utf-8').split('S alpha ')[1].split()[0]
+    return '\n'.join([
+        '| 方法 | 參數 |', '|---|---|',
+        f"| A+ | τ = {s1['tau']} 天 |",
+        f"| D_A+ | h = {s1['h']}、v2 = {s1['v2']}、p = {s1['p']} |",
+        f"| V2-k | k_max = {s2['k_max']} |",
+        f'| S | α = {alpha}（val 上使用者沒傳過的答案 R@100 最高） |',
+        f"| F | 前文 {s2['fusion_ctx']}、λ = {s2['fusion_lambda']} |",
+        f"| D+ | 歷史 {s2['history']}、視覺 {s2['d_plus_route']}、h = {s2['h']}、v2 = {s2['v2']}、p = {s2['p']} |",
+        f"| 最終 | LightGBM lambdarank（{s3['params'].replace('leaves=', '葉子 ').replace(',trees=', '、樹 ')}），訓練題目 {s3['train_split']}（2024-04-01～06-30） |",
+    ])
+
+
 def main(out):
     text = f"""# 全部實驗結果
 
-> 由 `python scripts/results_table.py` 從 `analysis/` 的結果檔產生，不要手改。數字是 Recall@K（%）。
-> 全部都是**第一層召回**：從整個候選池（15 號 9,178 張、40 號 4,912 張）挑出前 K 張，看答案在不在裡面。
+> 由 `python scripts/results_table.py` 從 `analysis/` 的結果檔產生，不要手改。數字是 Recall@K（%）；第 4 節另有 NDCG@10、MRR。
+> 第 1–3 節是**第一層召回**：從整個候選池（15 號 9,178 張、40 號 4,912 張）挑出前 K 張，看答案在不在裡面。
 > 「新」= 答案在群組裡第一次出現；「一次」= 以前出現過 1 次。只用 ID 的方法對新貼圖一定是 0。
 > 每個版本的參數都只在 val 上調，test 只跑一次。L0、L1、L2 在 val 的 D 只差 0.1 個百分點，照規則只拿最高的 L1 跑 test。
 
@@ -111,6 +157,7 @@ def main(out):
 | 1 | 圖片向量召回、換模型 | 圖片和文字編碼器：CLIP ViT-L/14（fp16，768 維）、SigLIP 2 so400m-patch14-384（fp16，1152 維）、Qwen3-VL-Embedding-2B（2048 維）。動態貼圖（gif / webm）預設取中間一幀；Qwen 另跑一版取 8 幀當影片輸入。透明背景一律合成白底。13,851 張貼圖的向量各算一次，不訓練 | 題目、候選池、方法、搜尋範圍 |
 | 2 | 對比學習微調 V1 | 只換 V1 的文字端，圖片向量沿用 SigLIP 2（所以 A、V2 和第 1 輪 SigLIP 2 完全相同）。前文先清理：去掉佔位文字、只有匿名標記的訊息、`/` 指令、8 個機器人或廣告帳號 | 同上，加上 SigLIP 2 的圖片向量 |
 | 3 | LLM 產生檢索文字（試驗） | 用 LLM 讀前文、寫出 5 個「接下來可能的貼圖」描述，再用 SigLIP 2 文字端拿描述找圖 | SigLIP 2 的圖片向量、候選池 |
+| 4 | 個人化召回與排序 | 使用者完整歷史 + 時間衰減（A+）、個人歷史分群找相似圖（V2-k）、個人向量偏移前文（S）、分數融合（F）、新的混合清單（D+）、LightGBM 第二層排序；指標加上 NDCG@10、MRR | 題目、候選池、SigLIP 2 圖片向量 |
 
 **第 2 輪的三個版本**（訓練資料：train 期 47,285 筆「前文 → 貼圖」配對，15 號 33,239、40 號 14,046）：
 
@@ -153,7 +200,25 @@ Qwen3-4B 讀前 10 則清理後的前文，寫 5 個貼圖描述，用 SigLIP 2 
 
 {pilot_table()}
 
-詳細分析見 [向量召回結果](docs/dm3_vector_recall_result.md)、[對比學習結果](docs/dm3_ctx_contrastive_result.md)、[LLM 試驗報告](reports/llm_query_pilot.md)。
+## 4. 個人化召回與排序（第 4 輪，數字 %）
+
+「沒傳過」= 答案是使用者出題前沒傳過的貼圖（15 號 test 663 題、40 號 599 題；val 571 / 630 題）。
+混合清單（D、D_A+、D+）的 R@10 用 K = 10 的名額另外產生。最終方法只重排 D+ 的前 100 名，R@10 是重排後的前 10 名，R@100 和 D+ 相同。
+V2-k、F 排除使用者傳過的貼圖，只負責找新貼圖，所以全部題目的分數很低。信賴區間、切片和案例見 [個人化結果](docs/dm3_personal_result.md)。
+
+### 4.1 參數（只在 val 上調）
+
+{personal_params()}
+
+### 4.2 test
+
+{personal_table('test')}
+
+### 4.3 val
+
+{personal_table('val')}
+
+詳細分析見 [向量召回結果](docs/dm3_vector_recall_result.md)、[對比學習結果](docs/dm3_ctx_contrastive_result.md)、[LLM 試驗報告](reports/llm_query_pilot.md)、[個人化結果](docs/dm3_personal_result.md)。
 """
     Path(out).write_text(text, encoding='utf-8')
     print('wrote', out)

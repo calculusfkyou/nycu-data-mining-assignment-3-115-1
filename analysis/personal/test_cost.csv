@@ -1,0 +1,5 @@
+step,seconds,questions,ms_per_question
+A+ list,0.55,2525,0.22
+V2-k + S + F scores (incl. L1 context encoding),485.31,2525,192.2
+D+ lists + reranker features,161.51,2525,63.97
+reranker predict,0.08,2525,0.03

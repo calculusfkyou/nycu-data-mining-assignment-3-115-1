@@ -55,3 +55,20 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 | test | `.venv/Scripts/python scripts/vec/recall_vec.py test 15 40 --model <選出的版本>`（只能跑一次） | `analysis/vector_recall/<版本>/test_*.csv` |
 
 每個版本的資料夾 `models/ctx_ft/<版本>/` 裡有：權重 `head.pt`（L2 另有 `text_layers.pt`）、`config.json`（seed、超參數、訓練配對檔的 SHA256、被保留的 epoch）、`train_log.csv`（每個 epoch 的 train loss 和 val V1 Recall@100）。
+
+## 個人化召回與排序
+
+對應 [執行計畫](../../docs/dm3_personal_plan.md)、[結果報告](../../docs/dm3_personal_result.md)。圖片向量沿用 SigLIP 2，L1 前文向量用 `models/ctx_ft/L1/` 的權重；需要 LightGBM（已列在 `requirements-vec.txt`）。
+
+| 步驟 | 指令 | 產出 |
+|---|---|---|
+| 階段 0：baseline、共用快取 | `.venv/Scripts/python scripts/vec/personal.py stage0` | `analysis/personal/baselines_{val,test}.csv`、`{val,test}_ranks_g*.csv`、`train_questions.csv`、`data/personal/hist_*.jsonl`、`ctx_siglip2_N3_*.npy` |
+| 階段 1：A+（完整歷史 + 時間衰減） | `.venv/Scripts/python scripts/vec/personal.py stage1` | `analysis/personal/val_A+*.csv`、`val_activity_stage1.csv`、`configs/personal.json` 的 `stage1` |
+| 階段 2：V2-k、S、F、D+ | `.venv/Scripts/python scripts/vec/personal.py stage2` | `analysis/personal/val_visual*.csv`、`val_Dplus*.csv`、`configs/personal.json` 的 `stage2` |
+| 階段 3：排序特徵 | `.venv/Scripts/python scripts/vec/rerank.py features rtrain val` | `data/personal/rerank_feats_*.npz`、`rerank_meta_*.json` |
+| 階段 3：訓練排序模型 | `.venv/Scripts/python scripts/vec/rerank.py train` | `models/rerank/reranker.pkl`、`analysis/personal/rerank_val*.csv`、`ablation_val.csv`、`configs/personal.json` 的 `stage3` |
+| 階段 4：test | `.venv/Scripts/python scripts/vec/personal_test.py`（只能跑一次；`test_run.log` 存在時拒絕執行） | `analysis/personal/test_{summary,ranks_final,bootstrap,cost}.csv`、`test_run.log` |
+| 案例 | `.venv/Scripts/python scripts/vec/personal_cases.py` | `reports/personal_cases.md`、`reports/personal_cases/*.png` |
+| 報告表格 | `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/vec/personal_report.py > reports/personal_tables.md` | 結果報告裡的全部表格 |
+
+需要前文向量的步驟（stage0、stage2、personal_test）要設 `HF_HOME=models HF_HUB_OFFLINE=1`。

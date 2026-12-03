@@ -1,0 +1,40 @@
+{
+  "stage1": {
+    "tau": 7,
+    "h": 100,
+    "v2": 60,
+    "p": 10,
+    "d_a_plus_recall100_avg": 0.5893,
+    "d_baseline_recall100_avg": 0.5365,
+    "adopt_a_plus": true,
+    "tuned_on": "val"
+  },
+  "stage2": {
+    "k_max": 3,
+    "v2k_new_to_user_r100": 0.15,
+    "v2_new_to_user_r100": 0.1089,
+    "adopt_v2k": true,
+    "fusion_ctx": "L1",
+    "fusion_lambda": 0.1,
+    "fusion_gain": 0.0011,
+    "ctx_helps": false,
+    "d_plus_route": "V2-k",
+    "h": 80,
+    "v2": 50,
+    "p": 10,
+    "d_plus_recall100_avg": 0.6021,
+    "history": "A+",
+    "tau": 7,
+    "tuned_on": "val"
+  },
+  "stage3": {
+    "model": "(c) lightgbm",
+    "params": "leaves=15,trees=100",
+    "val_ndcg10_avg": 0.3652,
+    "dplus_order_ndcg10_avg": 0.3519,
+    "adopt_reranker": true,
+    "model_file": "models\\rerank\\reranker.pkl",
+    "train_split": "rtrain",
+    "tuned_on": "val"
+  }
+}

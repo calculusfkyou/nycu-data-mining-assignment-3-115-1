@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import ctx_clean, encoders
 
 TRAIN_END, VAL_END = '2024-07-01', '2024-10-01'  # split A
+RTRAIN_START = '2024-04-01'
 EXT = ('.png', '.webm', '.gif')
 KS = (10, 50, 100, 200)
 RAW, EMB = Path('data/u-sticker/raw'), Path('embeddings')
@@ -37,7 +38,8 @@ def top(counter, k):
 
 def build_rows(msgs, split):
     """Replicates recall_stats.py; returns the capped (20 per user) rows of the split."""
-    start, end = (TRAIN_END, VAL_END) if split == 'val' else (VAL_END, '9999')
+    # rtrain: last 3 months of train, questions for training the personal reranker (dm3_personal_plan.md)
+    start, end = {'rtrain': (RTRAIN_START, TRAIN_END), 'val': (TRAIN_END, VAL_END), 'test': (VAL_END, '9999')}[split]
     ev = sorted((m['datetime'], m['from_id'], m['sticker'].split('/')[-1], m['message_id']) for m in msgs
                 if m.get('from_id') and isinstance(m.get('sticker'), str) and m['sticker'].lower().endswith(EXT))
     user_hist, group, recent, day, pop_30, rows = defaultdict(Counter), Counter(), [], None, [], []
@@ -92,7 +94,7 @@ def encode_text(enc, texts, bs=64):
 
 
 def rank_of(scores, a):
-    """1-based rank of index a in a score vector (ties counted pessimistically: strictly greater)."""
+    """1-based rank of index a in a score vector (counts strictly greater scores, so ties are optimistic: the answer goes ahead of equal scores)."""
     return int((scores > scores[a]).sum().item()) + 1
 
 

@@ -2,7 +2,7 @@
 
 > 給組員確認用。分支：`exp/sticker-recall`。
 > 截止：**12/14（一）23:59** 交報告 PDF 和簡報，12/15（二）上台 8 分鐘。還剩 12 天。
-> 詳細數字和過程都在 [docs/](docs/)，這份只放重點和要大家決定的事。
+> 詳細數字和過程都在 [docs/](docs/)，這份只放重點和要大家決定的事。全部實驗的數字整理在 [RESULTS.md](RESULTS.md)。
 
 ---
 
@@ -85,6 +85,7 @@
 
 ```
 dataset/     資料集來源、引用、原始檔 hash，以及兩群的貼圖傳送紀錄、val/test 題目、貼圖清單（CSV）
+RESULTS.md   全部實驗的結果表（scripts/results_table.py 產生）
 docs/        計畫、驗收標準、確認清單、各輪結果報告（dm3_*.md）
 scripts/     全部程式；scripts/vec/README.md 有每一步的執行指令
 configs/     各模型在 val 調出的參數（vec_recall_*.json）

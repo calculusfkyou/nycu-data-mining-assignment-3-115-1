@@ -73,11 +73,11 @@
 | 1 Abstract & Intro（7） | 題目、動機（冷啟動）都有 | 定研究問題和 2–3 個貢獻 |
 | 2 Related Work（6） | 候選：U-Sticker、PerSRV、IGSR（AAAI 2025）、StickerConv、CLIP、SigLIP 2、LiT、HyDE；整理在 [模型選項](docs/dm3_embedding_model_options.md)。查過：找到的論文都沒有在 U-Sticker 上提出自己的推薦系統並評估（XAlign-SR 拿不到全文，無法確認） | 選 ≥ 3 篇寫比較表，**每篇都要查證出處** |
 | 3 Task & Data（12） | 統計表、清理規則、長尾、題目定義都有 | 整理成論文的表格 |
-| 4 Data Processing（12） | 前文清理規則（[ctx_clean_rules.md](reports/ctx_clean_rules.md)）、貼圖取幀和向量化、LLM 改寫的提示詞全文 | 一個「處理後長什麼樣」的實例 |
-| 5 Method（13） | 程式都在 `scripts/vec/`；兩層架構（A+、V2-k、D+ 召回 → LightGBM 排序）已定，特徵和消融在 [個人化結果](docs/dm3_personal_result.md) | **流程圖**（作業規定一定要有） |
-| 6 Setup（10） | 時間切分、val 調參、test 只跑一次、每人 20 題；4 個指標；baseline：隨機、MostPop、UserFreq、只用 ID（A）、上一輪混合（D） | baseline 選擇理由寫成段落；候選池含未來才出現的貼圖，要說明這個輕微洩漏 |
+| 4 Data Processing（12） | 前文清理規則（[ctx_clean_rules.md](reports/ctx_clean_rules.md)）、貼圖取幀和向量化、LLM 改寫的提示詞全文、[處理後實例](reports/materials/example.md)（主方法和 A、MostPop 同一題） | 整理成論文的圖和表 |
+| 5 Method（13） | 程式都在 `scripts/vec/`；兩層架構（A+、V2-k、D+ 召回 → LightGBM 排序）已定，特徵和消融在 [個人化結果](docs/dm3_personal_result.md)；[流程圖](reports/materials/pipeline.png)（另有可編輯的 SVG） | 寫成段落 |
+| 6 Setup（10） | 時間切分、val 調參、test 只跑一次、每人 20 題；4 個指標；baseline：隨機、MostPop、UserFreq、只用 ID（A）、上一輪混合（D） | baseline 選擇理由寫成段落；候選池含未來才出現的貼圖，[候選池敏感度](reports/materials/pool_sensitivity.md)：val 最終 R@10 掉 2.3 / 0.9 個百分點，但超過 A+ 的幅度從 3.8 / 1.6 縮到 1.5 / 0.7，要寫進論文 |
 | 7 Results（18） | 主表（val / test 並列）、活躍程度和答案類別切片、bootstrap 信賴區間 | 整理成論文的表格 |
-| 8 Analysis（14） | 推論成本表（[個人化結果](docs/dm3_personal_result.md) 第 6 節）、6 個案例（有幫助、有傷害、方法間不同，各兩群一個）、特徵消融；LLM 每題 0.78 秒、顯示卡 9.2 GB | 建置時間沒有計時，只能寫推論時間 |
+| 8 Analysis（14） | [建置和推論成本](analysis/materials/cost_by_method.csv)、[特徵重要度](analysis/materials/feature_importance.csv)、[錯誤分解](reports/materials/errors.md)、6 個案例（有幫助、有傷害、方法間不同，各兩群一個）、特徵消融；LLM 每題 0.78 秒、顯示卡 9.2 GB；整理在 [論文補充材料](docs/dm3_materials_result.md) | 寫成段落 |
 | 9 Conclusion（5） | 第 2 節的結論 | 寫成段落 |
 | 組員貢獻（3） | | 每人的分工、AI 工具使用聲明 |
 

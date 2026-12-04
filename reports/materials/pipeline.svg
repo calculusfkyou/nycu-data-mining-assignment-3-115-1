@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="770" viewBox="0 0 1600 770" font-family="Arial">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="1600" height="770" fill="white"/>
+<rect x="20" y="40" width="1560" height="190" fill="none" stroke="#999" stroke-dasharray="8,6" rx="10"/><text x="32" y="68" font-size="22" font-weight="bold" fill="#444">Built in advance (once)</text>
+<rect x="20" y="240" width="1560" height="490" fill="none" stroke="#999" stroke-dasharray="8,6" rx="10"/><text x="32" y="268" font-size="22" font-weight="bold" fill="#444">At each recommendation (per question)</text>
+<line x1="340" y1="145.0" x2="400" y2="145.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1120" y1="145.0" x2="1180" y2="145.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="290" y1="465.0" x2="360" y2="337.5" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="290" y1="465.0" x2="360" y2="442.5" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="290" y1="465.0" x2="360" y2="547.5" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="290" y1="465.0" x2="360" y2="652.5" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="690" y1="337.5" x2="770" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="690" y1="442.5" x2="770" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="690" y1="547.5" x2="770" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="690" y1="652.5" x2="770" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1070" y1="495.0" x2="1130" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1330" y1="495.0" x2="1370" y2="495.0" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1370.0" y1="210" x2="1470.0" y2="430" stroke="#333" stroke-width="2.5" stroke-dasharray="6,5" marker-end="url(#a)"/>
+<rect x="40" y="80" width="300" height="130" fill="#eeeeee" stroke="#333" stroke-width="2" rx="8"/>
+<text x="190.0" y="111.0" font-size="22" text-anchor="middle" font-weight="bold">Sticker images</text>
+<text x="190.0" y="139.0" font-size="19" text-anchor="middle">13,851 encoded;</text>
+<text x="190.0" y="167.0" font-size="19" text-anchor="middle">pools 15: 9,178, 40: 4,912</text>
+<text x="190.0" y="195.0" font-size="19" text-anchor="middle">animated: middle frame</text>
+<rect x="400" y="80" width="330" height="130" fill="#dbe8f6" stroke="#333" stroke-width="2" rx="8"/>
+<text x="565.0" y="111.0" font-size="22" text-anchor="middle" font-weight="bold">SigLIP 2 image encoder</text>
+<text x="565.0" y="139.0" font-size="19" text-anchor="middle">(frozen) -> 1152-d vectors,</text>
+<text x="565.0" y="167.0" font-size="19" text-anchor="middle">used by V2-k, V1</text>
+<text x="565.0" y="195.0" font-size="19" text-anchor="middle">and the features</text>
+<rect x="790" y="80" width="330" height="130" fill="#eeeeee" stroke="#333" stroke-width="2" rx="8"/>
+<text x="955.0" y="111.0" font-size="22" text-anchor="middle" font-weight="bold">Reranker training questions</text>
+<text x="955.0" y="139.0" font-size="19" text-anchor="middle">2024-04-01 ~ 06-30</text>
+<text x="955.0" y="167.0" font-size="19" text-anchor="middle">2,791 questions, 1,637 with</text>
+<text x="955.0" y="195.0" font-size="19" text-anchor="middle">the answer in D+ (used)</text>
+<rect x="1180" y="80" width="380" height="130" fill="#fbe5cc" stroke="#333" stroke-width="2" rx="8"/>
+<text x="1370.0" y="125.0" font-size="22" text-anchor="middle" font-weight="bold">LightGBM lambdarank</text>
+<text x="1370.0" y="153.0" font-size="19" text-anchor="middle">15 leaves, 100 trees</text>
+<text x="1370.0" y="181.0" font-size="19" text-anchor="middle">tuned on val (2024-07 ~ 09)</text>
+<rect x="40" y="390" width="250" height="150" fill="#eeeeee" stroke="#333" stroke-width="2" rx="8"/>
+<text x="165.0" y="431.0" font-size="22" text-anchor="middle" font-weight="bold">Input at time t</text>
+<text x="165.0" y="459.0" font-size="19" text-anchor="middle">user u, group g</text>
+<text x="165.0" y="487.0" font-size="19" text-anchor="middle">u's sends before t</text>
+<text x="165.0" y="515.0" font-size="19" text-anchor="middle">last 3 text messages</text>
+<rect x="360" y="290" width="330" height="95" fill="#dcefdc" stroke="#333" stroke-width="2" rx="8"/>
+<text x="525.0" y="331.5" font-size="22" text-anchor="middle" font-weight="bold">A+ history</text>
+<text x="525.0" y="359.5" font-size="19" text-anchor="middle">sum exp(-age / 7 days)</text>
+<rect x="360" y="395" width="330" height="95" fill="#dbe8f6" stroke="#333" stroke-width="2" rx="8"/>
+<text x="525.0" y="422.5" font-size="22" text-anchor="middle" font-weight="bold">V2-k: k-means (k <= 3)</text>
+<text x="525.0" y="450.5" font-size="19" text-anchor="middle">on u's sticker vectors,</text>
+<text x="525.0" y="478.5" font-size="19" text-anchor="middle">nearest stickers u never sent</text>
+<rect x="360" y="500" width="330" height="95" fill="#dcefdc" stroke="#333" stroke-width="2" rx="8"/>
+<text x="525.0" y="541.5" font-size="22" text-anchor="middle" font-weight="bold">Popular in g</text>
+<text x="525.0" y="569.5" font-size="19" text-anchor="middle">30 days before t</text>
+<rect x="360" y="605" width="330" height="95" fill="#dbe8f6" stroke="#333" stroke-width="2" rx="8"/>
+<text x="525.0" y="632.5" font-size="22" text-anchor="middle" font-weight="bold">V1: text -> image</text>
+<text x="525.0" y="660.5" font-size="19" text-anchor="middle">SigLIP 2 text encoder</text>
+<text x="525.0" y="688.5" font-size="19" text-anchor="middle">vs sticker vectors</text>
+<rect x="770" y="400" width="300" height="190" fill="#dcefdc" stroke="#333" stroke-width="2" rx="8"/>
+<text x="920.0" y="447.0" font-size="22" text-anchor="middle" font-weight="bold">D+ candidate list</text>
+<text x="920.0" y="475.0" font-size="19" text-anchor="middle">history 80 + V2-k 50</text>
+<text x="920.0" y="503.0" font-size="19" text-anchor="middle">+ popular 10 in order,</text>
+<text x="920.0" y="531.0" font-size="19" text-anchor="middle">dedupe, cut at 100,</text>
+<text x="920.0" y="559.0" font-size="19" text-anchor="middle">fill gaps with V1</text>
+<rect x="1130" y="410" width="200" height="170" fill="#fbe5cc" stroke="#333" stroke-width="2" rx="8"/>
+<text x="1230.0" y="461.0" font-size="22" text-anchor="middle" font-weight="bold">24 features</text>
+<text x="1230.0" y="489.0" font-size="19" text-anchor="middle">id 6, group 5</text>
+<text x="1230.0" y="517.0" font-size="19" text-anchor="middle">visual 5, context 1</text>
+<text x="1230.0" y="545.0" font-size="19" text-anchor="middle">other 7</text>
+<rect x="1370" y="430" width="200" height="130" fill="#eeeeee" stroke="#333" stroke-width="2" rx="8"/>
+<text x="1470.0" y="475.0" font-size="22" text-anchor="middle" font-weight="bold">LightGBM score</text>
+<text x="1470.0" y="503.0" font-size="19" text-anchor="middle">-> top-10</text>
+<text x="1470.0" y="531.0" font-size="19" text-anchor="middle">stickers for u</text>
+</svg>

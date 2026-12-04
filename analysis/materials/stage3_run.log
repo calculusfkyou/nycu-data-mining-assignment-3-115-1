@@ -1,0 +1,5 @@
+example 40 d252226a0d81 {'A': 1000000000, 'MostPop': 1000000000, 'Dplus': 1000000000, 'final': 1000000000}
+val questions 2659 rows 265900 answer in candidates 0.5626
+wrote analysis\materials\pool_sensitivity_val.csv 60 rows
+wrote analysis\materials\pool_size_val.csv 2 rows
+wrote reports\materials\pool_sensitivity.md

@@ -27,8 +27,9 @@ GROUPS_OF = {  # feature groups for the ablation
 NAMES = [f for g in GROUPS_OF.values() for f in g]
 
 
-def dplus(split, cfg):
-    """Per group: rows, D+ K=100 and K=10 lists, plus what the features need."""
+def dplus(split, cfg, keep=None):
+    """Per group: rows, D+ K=100 and K=10 lists, plus what the features need.
+    keep(G, row, names) -> bool mask of pool stickers V1 / V2-k may return (None: all; materials.py M6 pool check)."""
     s2 = cfg['stage2']
     assert s2['d_plus_route'] == 'V2-k' and s2['history'] == 'A+'
     P = torch.from_numpy(np.load(rv.EMB / f'{pp.SIG_TAG}_img.npy')).cuda()
@@ -38,6 +39,9 @@ def dplus(split, cfg):
         d['T'] = torch.from_numpy(np.load(pp.CACHE / f'ctx_siglip2_N{pp.SIG_CFG["N"]}_{split}_g{g}.npy')).cuda()
         d['L100'], d['L10'], d['cent'], d['seg'] = [], [], [], []
         for k, r in enumerate(d['rows']):
+            mask = None if keep is None else keep(d['G'], r, names)
+            v1t = d['v1_top'][k] if mask is None else \
+                [names[j] for j in torch.where(mask, Pg @ d['T'][k], -1e9).topk(200).indices.cpu().tolist()]
             sc = pp.decay_scores(r['ht'], r['hs'], r['t'], s2['tau'])
             items = [s for s in sc if s in loc]
             vt, C = [], None
@@ -47,12 +51,14 @@ def dplus(split, cfg):
                 C = pp.kmeans(X, w, min(s2['k_max'], len(items)))
                 v = (Pg @ C.T).max(1).values
                 v[[loc[s] for s in items]] = -9
+                if mask is not None:
+                    v[~mask] = -1e9
                 vt = [names[j] for j in v.topk(200).indices.cpu().tolist()]
             hist = sorted(sc, key=lambda s: -sc[s])
             q = (s2['h'], s2['v2'], s2['p'])
-            L = pp.mixed_list(hist, r['pop100'], d['v1_top'][k], vt, 100, *q)
+            L = pp.mixed_list(hist, r['pop100'], v1t, vt, 100, *q)
             d['L100'].append(L)
-            d['L10'].append(pp.mixed_list(hist, r['pop100'], d['v1_top'][k], vt, 10, *q))
+            d['L10'].append(pp.mixed_list(hist, r['pop100'], v1t, vt, 10, *q))
             d['cent'].append(C)
             # which route put each candidate in the list (same order as mixed_list)
             hs_, vs_, ps_ = set(hist[:s2['h']]), set(vt[:s2['v2']]), set(r['pop100'][:s2['p']])
@@ -61,9 +67,9 @@ def dplus(split, cfg):
     return data
 
 
-def features(split):
+def features(split, keep=None):
     cfg = json.loads(pp.CONFIG.read_text(encoding='utf-8'))
-    data = dplus(split, cfg)
+    data = dplus(split, cfg, keep)
     X, y, qid, meta = [], [], [], []
     for g, d in data.items():
         Pg, loc, G = d['Pg'], d['loc'], d['G']

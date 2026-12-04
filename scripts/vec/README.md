@@ -72,3 +72,18 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 | 報告表格 | `PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/vec/personal_report.py > reports/personal_tables.md` | 結果報告裡的全部表格 |
 
 需要前文向量的步驟（stage0、stage2、personal_test）要設 `HF_HOME=models HF_HUB_OFFLINE=1`。
+
+## 論文補充材料
+
+對應 [執行計畫](../../docs/dm3_materials_plan.md)、[結果報告](../../docs/dm3_materials_result.md)。只讀已存的模型和結果，不改 `configs/`、`models/`、`analysis/personal/`，test 不重跑。輸出在 `analysis/materials/`、`reports/materials/`，暫存在 `data/materials/`。
+
+| 材料 | 指令 | 產出 |
+|---|---|---|
+| M2 特徵重要度 | `.venv/Scripts/python scripts/vec/materials.py importance` | `analysis/materials/feature_importance.csv` |
+| M3 錯誤分解 | `.venv/Scripts/python scripts/vec/materials.py errors` | `analysis/materials/errors_{val,test}.csv`、`reports/materials/errors.md` |
+| M1 成本計時（約 15 分鐘 GPU；重新向量化和重訓只用來比對） | `.venv/Scripts/python scripts/vec/materials.py cost`，再 `materials.py cost_summary` | `analysis/materials/cost.csv`、`cost_checks.json`、`cost_by_method.csv` |
+| M4 流程圖 | `.venv/Scripts/python scripts/vec/materials.py pipeline` | `reports/materials/pipeline.{png,svg}` |
+| M5 處理後實例 | `.venv/Scripts/python scripts/vec/materials.py example` | `reports/materials/example.md`、`example_*.png`、`analysis/materials/example.json` |
+| M6 候選池敏感度（只在 val） | `.venv/Scripts/python scripts/vec/materials.py pool`（只重寫報告：`materials.py pool_report`） | `analysis/materials/pool_sensitivity_val.csv`、`pool_size_val.csv`、`reports/materials/pool_sensitivity.md`、`data/materials/seenpool/` |
+
+cost、example、pool 要設 `HF_HOME=models HF_HUB_OFFLINE=1`；輸出含中文時加 `PYTHONIOENCODING=utf-8`。`rerank.py` 的 `dplus` / `features` 多了預設為 None 的 `keep` 參數（M6 用來限制候選池），不傳時行為不變。

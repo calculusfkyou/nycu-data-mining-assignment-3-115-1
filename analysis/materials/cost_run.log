@@ -1,0 +1,37 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+load SigLIP 2 model 259.58 s
+sticker image vectors (13,851 stickers) 611.46 s
+user history lookup 0.01 s
+MostPop list (30-day counts) 0.2 s
+UserFreq list (counts) 0.05 s
+A list (top-50 history + popular) 0.01 s
+A+ list (7-day decay) 0.65 s
+A+ fill with popular 0.01 s
+context encoding (zero-shot SigLIP 2, N=3) 4.06 s
+V1 top-200 (context vs all stickers) 0.63 s
+V2 top-200 (5 most-used stickers) 1.41 s
+V2-k top-200 (k-means, k=3) 30.41 s
+D list assembly 0.02 s
+D+ list assembly 0.02 s
+val questions 2659 rows 265900 answer in candidates 0.6036
+reranker features for val (includes its own D+ build) 40.16 s
+reranker predict (LightGBM) 0.1 s
+rtrain questions 2791 rows 279100 answer in candidates 0.5865
+reranker training features (rtrain, 2,791 questions) 42.74 s
+LightGBM training (15 leaves, 100 trees) 1.27 s
+wrote analysis\materials\cost.csv 18 rows
+{
+ "image_vectors": {
+  "rows": 13851,
+  "min_cosine": 1.0,
+  "mean_cosine": 1.0
+ },
+ "ctx_vectors_g15": 0.0,
+ "ctx_vectors_g40": 0.0,
+ "dplus_lists_equal": true,
+ "val_features_max_abs_diff": 0.0,
+ "retrained_vs_saved_val_pred_max_abs_diff": 0.0,
+ "rtrain_features_max_abs_diff": 0.0,
+ "questions": 2659
+}

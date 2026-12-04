@@ -1,0 +1,30 @@
+feature,group,gain,gain_share,split
+dplus_pos,other,67943.5938,0.5144,107
+hist_rank,id,36672.1665,0.2776,85
+days_since_use,id,10596.2372,0.0802,241
+group_age,group,3118.3487,0.0236,146
+v2k_sim,visual,2671.6696,0.0202,122
+user_share,id,2581.1957,0.0195,123
+nn_hist_sim,visual,2214.1913,0.0168,119
+aplus,id,1597.0475,0.0121,91
+user_activity,other,1247.9051,0.0094,76
+group_count,group,936.9548,0.0071,72
+v2_sim,visual,915.3503,0.0069,71
+pop_rank,group,609.9409,0.0046,47
+ctx_sim,ctx,477.6314,0.0036,49
+user_count,id,238.6941,0.0018,23
+pop30,group,149.79,0.0011,17
+animated,other,99.7416,0.0008,10
+from_v2k,other,11.158,0.0001,1
+used_before,id,0.0,0.0,0
+seen_in_group,group,0.0,0.0,0
+has_vec,visual,0.0,0.0,0
+near_dup,visual,0.0,0.0,0
+from_hist,other,0.0,0.0,0
+from_pop,other,0.0,0.0,0
+from_v1,other,0.0,0.0,0
+(group) id,id,51685.341,0.3913,563
+(group) group,group,4815.0344,0.0365,282
+(group) visual,visual,5801.2111,0.0439,312
+(group) ctx,ctx,477.6314,0.0036,49
+(group) other,other,69302.3985,0.5247,194

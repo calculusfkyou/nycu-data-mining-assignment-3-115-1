@@ -6,7 +6,7 @@
 
 - 目前進度和結果：[PROGRESS.md](PROGRESS.md)
 - 全部實驗的結果表：[RESULTS.md](RESULTS.md)
-- 各輪結果報告：[向量召回](docs/dm3_vector_recall_result.md)、[對比學習微調](docs/dm3_ctx_contrastive_result.md)、[LLM 試驗](reports/llm_query_pilot.md)、[個人化召回與排序](docs/dm3_personal_result.md)
+- 各輪結果報告：[向量召回](docs/dm3_vector_recall_result.md)、[對比學習微調](docs/dm3_ctx_contrastive_result.md)、[LLM 試驗](reports/llm_query_pilot.md)、[個人化召回與排序](docs/dm3_personal_result.md)、[論文補充材料](docs/dm3_materials_result.md)
 - 資料集來源、引用和我們用到的資料清單：[dataset/README.md](dataset/README.md)
 - 執行步驟：[scripts/vec/README.md](scripts/vec/README.md)
 - 資料分析：[analysis/eda.py](analysis/eda.py)、[docs/dm3_data_analysis_summary.md](docs/dm3_data_analysis_summary.md)

@@ -1,0 +1,14 @@
+{
+ "image_vectors": {
+  "rows": 13851,
+  "min_cosine": 1.0,
+  "mean_cosine": 1.0
+ },
+ "ctx_vectors_g15": 0.0,
+ "ctx_vectors_g40": 0.0,
+ "dplus_lists_equal": true,
+ "val_features_max_abs_diff": 0.0,
+ "retrained_vs_saved_val_pred_max_abs_diff": 0.0,
+ "rtrain_features_max_abs_diff": 0.0,
+ "questions": 2659
+}

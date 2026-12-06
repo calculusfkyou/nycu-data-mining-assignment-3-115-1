@@ -21,11 +21,11 @@
 |---|---|---|---|
 | ✅ `tschannen2025siglip2` | Tschannen et al., *SigLIP 2*, arXiv 2025（只有預印本，沒有會議版） | 主要的圖片和文字編碼器（貼圖向量、V1、V2、V2-k），`siglip2-so400m-patch14-384`，凍結不訓練 | [arXiv 2502.14786](https://arxiv.org/abs/2502.14786) |
 | ✅ `radford2021clip` | Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, ICML 2021（PMLR 139） | 向量召回輪的 baseline 編碼器（OpenAI CLIP ViT-L/14） | [PMLR](https://proceedings.mlr.press/v139/radford21a.html) |
-| 🔗 | Qwen3-VL-Embedding-2B | 向量召回輪比較的第三個編碼器（含 8 幀動態貼圖版本） | [arXiv 2601.04720](https://arxiv.org/abs/2601.04720) |
-| 🔗 | Qwen3-4B-Instruct-2507 | 第 3 輪 LLM 改寫查詢的試驗（沒進最終系統） | 專案文件沒有記錄論文連結 |
+| ✅ `li2026qwen3vlembedding` | Li et al., *Qwen3-VL-Embedding and Qwen3-VL-Reranker*, arXiv 2026（只有預印本） | 向量召回輪比較的第三個編碼器 Qwen3-VL-Embedding-2B（含 8 幀動態貼圖版本） | [arXiv 2601.04720](https://arxiv.org/abs/2601.04720) |
+| ✅ `yang2025qwen3` | Yang et al., *Qwen3 Technical Report*, arXiv 2025（只有預印本） | 第 3 輪 LLM 改寫查詢的試驗用 Qwen3-4B-Instruct-2507（沒進最終系統）；這個模型屬於 Qwen3 系列，引用技術報告 | [arXiv 2505.09388](https://arxiv.org/abs/2505.09388) |
 | ✅ `ke2017lightgbm` | Ke et al., *LightGBM*, NeurIPS 2017（NIPS 30） | 第二層排序模型 | [NeurIPS](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) |
 | ✅ `burges2010lambdamart` | Burges, *From RankNet to LambdaRank to LambdaMART: An Overview*, MSR-TR-2010-82, 2010 | 排序模型的訓練目標（`objective='lambdarank'`） | [Microsoft Research](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/) |
-| 🔗 | LiT（Locked-image Tuning） | 第 2 輪前文編碼器微調的做法（鎖住圖片端、只訓練文字端；沒進最終系統） | 專案文件沒有記錄論文連結 |
+| ✅ `zhai2022lit` | Zhai et al., *LiT: Zero-Shot Transfer with Locked-image text Tuning*, CVPR 2022 | 第 2 輪前文編碼器微調的做法（鎖住圖片端、只訓練文字端；沒進最終系統） | [arXiv 2111.07991](https://arxiv.org/abs/2111.07991) |
 | 🔗 | Bootstrap 信賴區間 | test 結果的 95% 信賴區間 | 專案文件沒有記錄引用 |
 
 ## 3. 方法相關研究（論文 §2 Related Work）
@@ -35,8 +35,8 @@
 | ✅ | `pal2020pinnersage` | Pal et al., *PinnerSage*, KDD 2020 | 和 V2-k 最接近：固定預訓練向量、每人分群、最大相似度；群重要度用 exp(−λ×時間)，和 A+ 同一種形式 |
 | ✅ | `li2019mind` | Li et al., *MIND*, CIKM 2019 | 多興趣使用者表示的代表作；端到端訓練，沒有時間衰減 |
 | ✅ | `chee2025persrv` | Chee et al., *PerSRV*, WWW 2025 | 貼圖檢索的個人化：對使用者用過貼圖的 CLIP 向量做 k-means 得到風格中心；任務是文字查詢檢索，隨機切分 |
-| 🔗 | — | IGSR（AAAI 2025） | 先用 LLM 推測意圖再找貼圖；第 3 輪 LLM 改寫的相關做法。專案文件沒有記錄連結 |
-| 🔗 | — | HyDE | 先讓 LLM 生成假想答案再檢索；第 3 輪 LLM 改寫的相關做法 |
+| ✅ | `wang2025igsr` | Wang et al., *A New Formula for Sticker Retrieval: Reply with Stickers in Multi-Modal and Multi-Session Conversation*, AAAI 2025, 39(24), pp. 25327–25335 | 提出 MultiChat 資料集和 IGSR（Intent-Guided Sticker Retrieval）：從多段對話的記憶庫推測當下意圖，再依意圖找貼圖；和第 3 輪「先改寫查詢再檢索」相關。摘要沒說用 LLM，全文沒讀到 |
+| ✅ | `gao2023hyde` | Gao et al., *Precise Zero-Shot Dense Retrieval without Relevance Labels*（HyDE），ACL 2023 | 先讓 LLM 生成假想答案再檢索；第 3 輪 LLM 改寫的相關做法 |
 | 🔗 | — | StickerQueries（ACM MM 2025） | 「使用者會用什麼字搜這張貼圖」的資料集和查詢生成模型 | 
 | 🔗 | — | Sticker820K / StickerCLIP | 貼圖專用圖文模型（中文），沒有公開權重 |
 | 🔗 | — | PEARL | 個人化貼圖檢索，用 VLM 描述 |
@@ -65,6 +65,7 @@
 | 日期 | 查證了什麼 | 來源 |
 |---|---|---|
 | 2026-12-06 | PinnerSage、MIND、PerSRV 的書目和方法 | arXiv HTML 全文；MIND 會議出處用 Crossref（DOI 10.1145/3357384.3357814） |
+| 2026-12-06 | IGSR、HyDE、LiT、Qwen3、Qwen3-VL-Embedding 的書目 | IGSR：Crossref（含摘要，AAAI 網站擋自動抓取，沒有 arXiv 版）；HyDE、LiT：Crossref 和 arXiv API；兩篇 Qwen：arXiv API（沒有會議版） |
 | 2026-12-06 | U-Sticker 正式版、SRS、PESRS、MOD 的書目 | U-Sticker：arXiv API 和 Crossref（DOI 10.1145/3726302.3730311）；SRS、PESRS：arXiv 頁和 Crossref；MOD：arXiv 頁（arXiv API 被限流，沒讀到） |
 | 2026-12-06 | SigLIP 2、CLIP、LightGBM、LambdaMART 的書目 | SigLIP 2：arXiv API（沒有會議版，Crossref 沒有記錄）；CLIP：PMLR 頁和 BibTeX，和 arXiv 2103.00020 一致；LightGBM：NeurIPS 頁和 BibTeX（來源沒有頁碼）；LambdaMART：Microsoft Research 頁和 BibTeX（來源沒有 institution 欄，由網站和報告編號補上） |
 | （之前） | U-Sticker 書目 | 資料集卡片的 BibTeX |

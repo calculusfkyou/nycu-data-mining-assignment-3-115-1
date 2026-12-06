@@ -1,13 +1,17 @@
 % Only entries whose bibliographic data has been checked (status ✅ in README.md).
 % Unchecked works are listed in README.md; verify before adding them here.
 
-% Dataset. Copied from the Hugging Face dataset card (metchee/u-sticker).
-% Project notes say SIGIR 2025; venue not yet confirmed via DOI, so this is the arXiv version.
-@misc{chee2025106kmultitopicmultilingualconversational,
-  title={A 106K Multi-Topic Multilingual Conversational User Dataset with Emoticons},
+% Dataset. Checked 2026-12-06: arXiv API (v2 title, "Accepted at SIGIR'25", related DOI) and the
+% Crossref record of that DOI (proceedings, pages, author order). v1 (Feb 2025) was titled
+% "A 106K Multi-Topic Multilingual Conversational User Dataset with Emoticons"; cite this final version.
+@inproceedings{chee2025usticker,
+  title={{U-Sticker}: A Large-Scale Multi-Domain User Sticker Dataset for Retrieval and Personalization},
   author={Heng Er Metilda Chee and Jiayin Wang and Zhiqiang Guo and Weizhi Ma and Qinglang Guo and Min Zhang},
-  year={2025}, eprint={2502.19108}, archivePrefix={arXiv}, primaryClass={cs.IR},
-  url={https://arxiv.org/abs/2502.19108}
+  booktitle={Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '25)},
+  pages={3772--3781},
+  year={2025},
+  doi={10.1145/3726302.3730311},
+  eprint={2502.19108}, archivePrefix={arXiv}
 }
 
 % Checked 2026-12-06: arXiv abs page and HTML full text. Pages not checked.
@@ -87,4 +91,38 @@
   month={June},
   year={2010},
   url={https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/}
+}
+
+% Checked 2026-12-06: arXiv abs page (comment: accepted by WWW 2020) and Crossref record of the DOI.
+@inproceedings{gao2020srs,
+  title={Learning to Respond with Stickers: A Framework of Unifying Multi-Modality in Multi-Turn Dialog},
+  author={Shen Gao and Xiuying Chen and Chang Liu and Li Liu and Dongyan Zhao and Rui Yan},
+  booktitle={Proceedings of The Web Conference 2020 (WWW '20)},
+  pages={1138--1148},
+  year={2020},
+  doi={10.1145/3366423.3380191},
+  eprint={2003.04679}, archivePrefix={arXiv}
+}
+
+% Checked 2026-12-06: arXiv abs page (comment: accepted by TOIS) and Crossref record of the DOI.
+% Crossref gives pages 1-32 and no article number; the U-Sticker paper cites it as Article 12.
+@article{gao2021pesrs,
+  title={Learning to Respond with Your Favorite Stickers: A Framework of Unifying Multi-Modality and User Preference in Multi-Turn Dialog},
+  author={Shen Gao and Xiuying Chen and Li Liu and Dongyan Zhao and Rui Yan},
+  journal={ACM Transactions on Information Systems},
+  volume={39},
+  number={2},
+  pages={1--32},
+  year={2021},
+  doi={10.1145/3429980},
+  eprint={2011.03322}, archivePrefix={arXiv}
+}
+
+% Checked 2026-12-06: arXiv abs page. arXiv preprint only (no journal-ref, no venue shown);
+% the U-Sticker paper also cites it as an arXiv preprint.
+@misc{fei2021mod,
+  title={Towards Expressive Communication with Internet Memes: A New Multimodal Conversation Dataset and Benchmark},
+  author={Zhengcong Fei and Zekang Li and Jinchao Zhang and Yang Feng and Jie Zhou},
+  year={2021}, eprint={2109.01839}, archivePrefix={arXiv}, primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2109.01839}
 }

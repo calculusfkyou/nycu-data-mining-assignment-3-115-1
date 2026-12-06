@@ -71,7 +71,7 @@
 | 報告章節（配分） | 現有材料 | 還缺 |
 |---|---|---|
 | 1 Abstract & Intro（7） | 題目、動機（冷啟動）都有 | 定研究問題和 2–3 個貢獻 |
-| 2 Related Work（6） | 候選：U-Sticker、PerSRV、IGSR（AAAI 2025）、StickerConv、CLIP、SigLIP 2、LiT、HyDE；整理在 [模型選項](docs/dm3_embedding_model_options.md)。查過：找到的論文都沒有在 U-Sticker 上提出自己的推薦系統並評估（XAlign-SR 拿不到全文，無法確認） | PinnerSage、MIND、PerSRV 已讀原文查證，重疊分析在 [dm3_related_overlap.md](docs/dm3_related_overlap.md)；所有引用記在 [references/](references/README.md)。SigLIP 2、CLIP、LightGBM、LambdaMART 的書目也已核對；其餘（IGSR、HyDE、LiT、Qwen3 等）還要查證 |
+| 2 Related Work（6） | 候選：U-Sticker、PerSRV、IGSR（AAAI 2025）、StickerConv、CLIP、SigLIP 2、LiT、HyDE；整理在 [模型選項](docs/dm3_embedding_model_options.md)。查過：找到的論文都沒有在 U-Sticker 上提出自己的推薦系統並評估（XAlign-SR 拿不到全文，無法確認） | PinnerSage、MIND、PerSRV 已讀原文查證，重疊分析在 [dm3_related_overlap.md](docs/dm3_related_overlap.md)；所有引用記在 [references/](references/README.md)。SigLIP 2、CLIP、LightGBM、LambdaMART、U-Sticker 正式版（SIGIR 2025）、SRS、PESRS、MOD 的書目也已核對，U-Sticker 原論文只評估 MOD 和 SRS、沒有評估個人化模型（已讀第 6 節確認）；其餘（IGSR、HyDE、LiT、Qwen3 等）還要查證 |
 | 3 Task & Data（12） | 統計表、清理規則、長尾、題目定義都有 | 整理成論文的表格 |
 | 4 Data Processing（12） | 前文清理規則（[ctx_clean_rules.md](reports/ctx_clean_rules.md)）、貼圖取幀和向量化、LLM 改寫的提示詞全文、[處理後實例](reports/materials/example.md)（主方法和 A、MostPop 同一題） | 整理成論文的圖和表 |
 | 5 Method（13） | 程式都在 `scripts/vec/`；兩層架構（A+、V2-k、D+ 召回 → LightGBM 排序）已定，特徵和消融在 [個人化結果](docs/dm3_personal_result.md)；[流程圖](reports/materials/pipeline.png)（另有可編輯的 SVG） | 寫成段落 |

@@ -13,7 +13,7 @@
 
 | 狀態 | BibTeX key | 文獻 | 我們怎麼用 |
 |---|---|---|---|
-| ✅ | `chee2025106kmultitopicmultilingualconversational` | Chee et al., *A 106K Multi-Topic Multilingual Conversational User Dataset with Emoticons*, arXiv 2502.19108 | U-Sticker 資料集，用 Game 類 15、40 號群組。書目取自資料集卡片（[metchee/u-sticker](https://huggingface.co/datasets/metchee/u-sticker)，MIT 授權）。專案文件記錄為 SIGIR 2025，**會議出處還沒用 DOI 核對**，目前 bib 是 arXiv 版 |
+| ✅ | `chee2025usticker` | Chee et al., *U-Sticker: A Large-Scale Multi-Domain User Sticker Dataset for Retrieval and Personalization*, SIGIR 2025, pp. 3772–3781 | U-Sticker 資料集，用 Game 類 15、40 號群組（[metchee/u-sticker](https://huggingface.co/datasets/metchee/u-sticker)，MIT 授權）。arXiv v1 的標題是 *A 106K Multi-Topic Multilingual Conversational User Dataset with Emoticons*，論文要引用 SIGIR 正式版 |
 
 ## 2. 實驗實際用到的模型和工具（論文 §5、§6 要引用）
 
@@ -43,6 +43,9 @@
 | 🔗 | — | StickerConv（ACL 2024） | 產生帶貼圖的同理回應（生成任務，不是檢索） |
 | 🔗 | — | GSE: General Sticker Encoder | 貼圖專用圖片編碼器，權重沒確認拿得到 |
 | 🔗 | — | XAlign-SR | 拿不到全文，無法確認是否在 U-Sticker 上評估 |
+| ✅ | `gao2020srs` | Gao et al., *Learning to Respond with Stickers*（SRS），WWW 2020 | 從多輪對話挑貼圖的經典方法（給定候選清單排序） |
+| ✅ | `gao2021pesrs` | Gao et al., *Learning to Respond with Your Favorite Stickers*（PESRS），ACM TOIS 39(2), 2021 | SRS 加上使用者偏好。U-Sticker 論文評估的「SRS」引用的是這一篇（其參考文獻 [18]） |
+| ✅ | `fei2021mod` | Fei et al., *Towards Expressive Communication with Internet Memes*（MOD），arXiv 2021（只有預印本） | 迷因對話資料集和模型；U-Sticker 論文的另一個 baseline，只支援中英文 |
 
 連結：[StickerQueries](https://arxiv.org/abs/2506.01668)、[Sticker820K](https://arxiv.org/abs/2306.06870)、[PEARL](https://arxiv.org/abs/2509.17749)、[StickerConv](https://github.com/ZhangYiqun018/StickerConv)、[GSE](https://arxiv.org/abs/2511.04977)。
 
@@ -62,5 +65,17 @@
 | 日期 | 查證了什麼 | 來源 |
 |---|---|---|
 | 2026-12-06 | PinnerSage、MIND、PerSRV 的書目和方法 | arXiv HTML 全文；MIND 會議出處用 Crossref（DOI 10.1145/3357384.3357814） |
+| 2026-12-06 | U-Sticker 正式版、SRS、PESRS、MOD 的書目 | U-Sticker：arXiv API 和 Crossref（DOI 10.1145/3726302.3730311）；SRS、PESRS：arXiv 頁和 Crossref；MOD：arXiv 頁（arXiv API 被限流，沒讀到） |
 | 2026-12-06 | SigLIP 2、CLIP、LightGBM、LambdaMART 的書目 | SigLIP 2：arXiv API（沒有會議版，Crossref 沒有記錄）；CLIP：PMLR 頁和 BibTeX，和 arXiv 2103.00020 一致；LightGBM：NeurIPS 頁和 BibTeX（來源沒有頁碼）；LambdaMART：Microsoft Research 頁和 BibTeX（來源沒有 institution 欄，由網站和報告編號補上） |
 | （之前） | U-Sticker 書目 | 資料集卡片的 BibTeX |
+
+## U-Sticker 原論文的實驗（2026-12-06 讀 PDF 第 6 節查證）
+
+寫論文時可以直接引用的事實：
+
+- 只評估了兩個 baseline：**MOD**（參考文獻 [16]）和 **SRS**（參考文獻 [18]，其實是 PESRS 那篇 TOIS 2021 論文；論文沒說有沒有用到使用者偏好的部分）。
+- 任務格式：給 1 張正確貼圖加上負樣本的清單排序，負樣本比例 1:4、1:9、1:19。三種設定：中英文子集（MOD 只支援中英文）、各領域、完整資料集。
+- 指標：MRR、R@1/3/5/10（完整資料集另有 R@20）。完整資料集 1:9 時 SRS 的 MRR 0.294、R@1 0.102（表 6）；Game 領域 SRS 的 MRR 0.293（表 5，沒寫負樣本比例）。
+- **論文沒有說明資料怎麼切分**，也**沒有量化評估任何使用使用者歷史的個人化模型**；個人化只在第 5 節做質性分析，第 7.1 節列為未來方向（Personalized Sticker Retrieval）。
+- 和我們的設定不能直接比較：他們在 10 或 20 張候選裡排序，我們是在整個群組的貼圖池（9,178 / 4,912 張）裡推薦，而且照時間切分。
+- 表格有內部不一致，引用數字時要小心：表 4 英文 1:9 的 MOD R@5（0.224）比 R@3（0.495）還低；1:9 只有 10 張候選，R@10 必然是 1.0。

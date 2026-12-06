@@ -19,12 +19,12 @@
 
 | 狀態 | 文獻 | 我們怎麼用 | 連結 |
 |---|---|---|---|
-| 🔗 | SigLIP 2 | 主要的圖片和文字編碼器（貼圖向量、V1、V2、V2-k），`siglip2-so400m-patch14-384`，凍結不訓練 | [arXiv 2502.14786](https://arxiv.org/abs/2502.14786) |
-| 🔗 | CLIP（OpenAI ViT-L/14） | 向量召回輪的 baseline 編碼器 | 專案文件沒有記錄論文連結 |
+| ✅ `tschannen2025siglip2` | Tschannen et al., *SigLIP 2*, arXiv 2025（只有預印本，沒有會議版） | 主要的圖片和文字編碼器（貼圖向量、V1、V2、V2-k），`siglip2-so400m-patch14-384`，凍結不訓練 | [arXiv 2502.14786](https://arxiv.org/abs/2502.14786) |
+| ✅ `radford2021clip` | Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, ICML 2021（PMLR 139） | 向量召回輪的 baseline 編碼器（OpenAI CLIP ViT-L/14） | [PMLR](https://proceedings.mlr.press/v139/radford21a.html) |
 | 🔗 | Qwen3-VL-Embedding-2B | 向量召回輪比較的第三個編碼器（含 8 幀動態貼圖版本） | [arXiv 2601.04720](https://arxiv.org/abs/2601.04720) |
 | 🔗 | Qwen3-4B-Instruct-2507 | 第 3 輪 LLM 改寫查詢的試驗（沒進最終系統） | 專案文件沒有記錄論文連結 |
-| 🔗 | LightGBM | 第二層排序模型 | 專案文件沒有記錄論文連結 |
-| 🔗 | LambdaMART / LambdaRank | 排序模型的訓練目標（`objective='lambdarank'`） | 專案文件沒有記錄論文連結 |
+| ✅ `ke2017lightgbm` | Ke et al., *LightGBM*, NeurIPS 2017（NIPS 30） | 第二層排序模型 | [NeurIPS](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) |
+| ✅ `burges2010lambdamart` | Burges, *From RankNet to LambdaRank to LambdaMART: An Overview*, MSR-TR-2010-82, 2010 | 排序模型的訓練目標（`objective='lambdarank'`） | [Microsoft Research](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/) |
 | 🔗 | LiT（Locked-image Tuning） | 第 2 輪前文編碼器微調的做法（鎖住圖片端、只訓練文字端；沒進最終系統） | 專案文件沒有記錄論文連結 |
 | 🔗 | Bootstrap 信賴區間 | test 結果的 95% 信賴區間 | 專案文件沒有記錄引用 |
 
@@ -62,4 +62,5 @@
 | 日期 | 查證了什麼 | 來源 |
 |---|---|---|
 | 2026-12-06 | PinnerSage、MIND、PerSRV 的書目和方法 | arXiv HTML 全文；MIND 會議出處用 Crossref（DOI 10.1145/3357384.3357814） |
+| 2026-12-06 | SigLIP 2、CLIP、LightGBM、LambdaMART 的書目 | SigLIP 2：arXiv API（沒有會議版，Crossref 沒有記錄）；CLIP：PMLR 頁和 BibTeX，和 arXiv 2103.00020 一致；LightGBM：NeurIPS 頁和 BibTeX（來源沒有頁碼）；LambdaMART：Microsoft Research 頁和 BibTeX（來源沒有 institution 欄，由網站和報告編號補上） |
 | （之前） | U-Sticker 書目 | 資料集卡片的 BibTeX |

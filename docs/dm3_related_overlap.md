@@ -45,4 +45,4 @@
 - PinnerSage 第 5.2 節以後、MIND 第 4.2 節以後是摘要讀的，不是逐字；那些評估數字引用前要對原文。
 - PinnerSage 的 Ward 門檻值、每個 medoid 取幾個近鄰沒找到。
 - PerSRV 的 k、α、效用權重論文沒寫；GitHub 的參數（hyp1–3）沒有說明。
-- U-Sticker 原論文已讀第 6 節查證（只評估 MOD、SRS，沒有個人化模型），記錄在 references/README.md。其他相關研究（IGSR、StickerCLIP、XAlign-SR 等）還沒逐篇查證。
+- U-Sticker 原論文已讀第 6 節查證（只評估 MOD、SRS，沒有個人化模型），記錄在 references/README.md。IGSR、StickerCLIP（Sticker820K）、XAlign-SR 的書目已核對，但 IGSR 和 XAlign-SR 的全文都沒讀到；XAlign-SR 仍無法確認是否在 U-Sticker 上評估。

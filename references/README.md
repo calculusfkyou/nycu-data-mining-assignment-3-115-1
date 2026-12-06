@@ -38,16 +38,16 @@
 | ✅ | `wang2025igsr` | Wang et al., *A New Formula for Sticker Retrieval: Reply with Stickers in Multi-Modal and Multi-Session Conversation*, AAAI 2025, 39(24), pp. 25327–25335 | 提出 MultiChat 資料集和 IGSR（Intent-Guided Sticker Retrieval）：從多段對話的記憶庫推測當下意圖，再依意圖找貼圖；和第 3 輪「先改寫查詢再檢索」相關。摘要沒說用 LLM，全文沒讀到 |
 | ✅ | `gao2023hyde` | Gao et al., *Precise Zero-Shot Dense Retrieval without Relevance Labels*（HyDE），ACL 2023 | 先讓 LLM 生成假想答案再檢索；第 3 輪 LLM 改寫的相關做法 |
 | ✅ | `chee2025stickerqueries` | Chee et al., *Small Stickers, Big Meanings: A Multilingual Sticker Semantic Understanding Dataset with a Gamified Approach*, ACM MM 2025, pp. 13457–13463 | 提出 StickerQueries 資料集（英文 1,115、中文 615 個「使用者會用什麼字搜這張貼圖」的查詢）、遊戲化標註框架 Sticktionary，並公開兩個查詢生成模型。論文標題裡沒有 StickerQueries，引用時要寫正式標題 |
-| 🔗 | — | Sticker820K / StickerCLIP | 貼圖專用圖文模型（中文），沒有公開權重 |
+| ✅ | `zhao2023sticker820k` | Zhao et al., *Sticker820K: Empowering Interactive Retrieval with Stickers*, arXiv 2023（只有預印本） | 82 萬組中文貼圖圖文資料（描述、圖中文字、情緒、風格），提出貼圖專用的 StickerCLIP。專案先前查過沒找到公開權重 |
 | ✅ | `zhou2025pearl` | Zhou et al., *A Generative Framework for Personalized Sticker Retrieval*（PEARL），Findings of EMNLP 2025, pp. 13995–14009 | 個人化貼圖檢索的生成式檢索方法：用年齡、性別和點擊紀錄學使用者表示，再用依意圖排序的訓練目標生成貼圖代號。資料是微信的離線資料集、百萬張貼圖的線上貼圖庫和線上測試，不是 U-Sticker。**沒有用 VLM 產生的描述文字**：貼圖用 OCR 文字和標籤等屬性表示，預訓練的視覺語言模型只用來取得角色 IP 屬性，以及補上缺少的意義、實體和風格標籤 |
 | ✅ | `zhang2024stickerconv` | Zhang et al., *STICKERCONV: Generating Multimodal Empathetic Responses from Scratch*, ACL 2024, pp. 7707–7733 | 產生帶貼圖的同理回應（生成任務，不是檢索） |
-| 🔗 | — | GSE: General Sticker Encoder | 貼圖專用圖片編碼器，權重沒確認拿得到 |
-| 🔗 | — | XAlign-SR | 拿不到全文，無法確認是否在 U-Sticker 上評估 |
+| ✅ | `chee2025gse` | Chee et al., *GSE: Evaluating Sticker Visual Semantic Similarity via a General Sticker Encoder*, arXiv 2025（只有預印本） | 定義貼圖語意相似度任務，提出 Triple-S 基準（905 組人工標註的貼圖配對）和貼圖專用圖片編碼器 GSE。論文說 Triple-S 和 GSE 都已公開，但 Hugging Face 上的 `metchee/triple-s` 只有 `.gitattributes`、沒有資料檔，作者帳號下也找不到 GSE 權重 |
+| ✅ | `liu2026xalignsr` | Liu et al., *Déjà Vu of Strange Stickers! Enhancing Out-of-Distribution Robustness in Sticker Retrieval via Cross-Modal Intent Alignment*（XAlign-SR），WWW 2026, pp. 1983–1992 | 貼圖檢索在分布外資料上的穩健性，用跨模態意圖對齊。書目已核對；沒有 arXiv 版，OpenReview 要瀏覽器驗證，**全文沒讀到，無法確認是否在 U-Sticker 上評估**。XAlign-SR 這個名稱不在標題裡，是先前搜尋時看到的方法名 |
 | ✅ | `gao2020srs` | Gao et al., *Learning to Respond with Stickers*（SRS），WWW 2020 | 從多輪對話挑貼圖的經典方法（給定候選清單排序） |
 | ✅ | `gao2021pesrs` | Gao et al., *Learning to Respond with Your Favorite Stickers*（PESRS），ACM TOIS 39(2), 2021 | SRS 加上使用者偏好。U-Sticker 論文評估的「SRS」引用的是這一篇（其參考文獻 [18]） |
 | ✅ | `fei2021mod` | Fei et al., *Towards Expressive Communication with Internet Memes*（MOD），arXiv 2021（只有預印本） | 迷因對話資料集和模型；U-Sticker 論文的另一個 baseline，只支援中英文 |
 
-連結：[StickerQueries](https://arxiv.org/abs/2506.01668)、[Sticker820K](https://arxiv.org/abs/2306.06870)、[PEARL](https://arxiv.org/abs/2509.17749)、[StickerConv](https://aclanthology.org/2024.acl-long.417/)（[程式碼](https://github.com/ZhangYiqun018/StickerConv)）、[GSE](https://arxiv.org/abs/2511.04977)。
+連結：[StickerQueries](https://arxiv.org/abs/2506.01668)、[Sticker820K](https://arxiv.org/abs/2306.06870)、[PEARL](https://arxiv.org/abs/2509.17749)、[StickerConv](https://aclanthology.org/2024.acl-long.417/)（[程式碼](https://github.com/ZhangYiqun018/StickerConv)）、[GSE](https://arxiv.org/abs/2511.04977)、[XAlign-SR](https://doi.org/10.1145/3774904.3792177)。
 
 ## 4. 評估過但沒採用（論文通常不必引用，提到時再查證）
 
@@ -64,6 +64,7 @@
 
 | 日期 | 查證了什麼 | 來源 |
 |---|---|---|
+| 2026-12-06 | Sticker820K、GSE、XAlign-SR 的書目 | Sticker820K、GSE：arXiv API（沒有會議版，Crossref 用標題查不到），GSE 的公開資源查 Hugging Face API；XAlign-SR：Crossref（DOI 10.1145/3774904.3792177，沒有摘要），arXiv 用標題查不到，OpenReview 要瀏覽器驗證，沒有讀到全文 |
 | 2026-12-06 | StickerQueries、PEARL、StickerConv 的書目 | StickerQueries：Crossref（DOI 10.1145/3746027.3758310）和 arXiv API；PEARL：ACL Anthology BibTeX、Crossref 和 arXiv API，方法和資料讀 arXiv HTML 全文確認；StickerConv：ACL Anthology BibTeX 和 Crossref（Crossref 的第五作者名字是亂碼，以 ACL Anthology 為準） |
 | 2026-12-06 | PinnerSage、MIND、PerSRV 的書目和方法 | arXiv HTML 全文；MIND 會議出處用 Crossref（DOI 10.1145/3357384.3357814） |
 | 2026-12-06 | IGSR、HyDE、LiT、Qwen3、Qwen3-VL-Embedding 的書目 | IGSR：Crossref（含摘要，AAAI 網站擋自動抓取，沒有 arXiv 版）；HyDE、LiT：Crossref 和 arXiv API；兩篇 Qwen：arXiv API（沒有會議版） |

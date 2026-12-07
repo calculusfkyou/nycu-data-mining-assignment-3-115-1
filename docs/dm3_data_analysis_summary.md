@@ -1,7 +1,7 @@
 # U-Sticker 資料分析快速總覽（2026-11-29，2026-12-04 更新）
 
 > 一頁看完我們對 U-Sticker 做了哪些分析、得到什麼結論，以及這些結論對方法設計的影響。
-> 詳細討論見 [dm3_discussion_response.md](dm3_discussion_response.md)，前期決策見 [dm3_decision.md](dm3_decision.md)。
+> 詳細討論見 [dm3_discussion_response.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_discussion_response.md)，前期決策見 [dm3_decision.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_decision.md)。
 
 ## 一句話結論
 

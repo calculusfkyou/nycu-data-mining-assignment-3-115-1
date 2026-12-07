@@ -1,6 +1,6 @@
 # 個人化召回與排序：結果報告
 
-> 對應 [執行計畫](dm3_personal_plan.md)、[驗收標準](dm3_personal_acceptance.md)、[確認清單](dm3_personal_checklist.md)。
+> 對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_personal_plan.md)、[驗收標準](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_personal_acceptance.md)、[確認清單](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_personal_checklist.md)。
 > 所有參數只在 val 上決定（`configs/personal.json`），test 只跑一次：2026-12-04 00:39–00:50（`analysis/personal/test_run.log`）。
 > 本報告的表格全部由 `scripts/vec/personal_report.py` 從 `analysis/personal/*.csv` 直接產生（另存一份在 `reports/personal_tables.md`）；第 1 節結論表、第 5 節案例表和文字說明是手寫的，數字取自同一批 csv。
 > 群組：15 號（Genshin）、40 號（MLBB SG）。val 1,226 / 1,433 題，test 1,214 / 1,311 題（每人最多 20 題，seed 0）。
@@ -212,7 +212,7 @@
    - R@10 的順序「最終 > D+ > D_mixed」在兩種候選池下都不變。
    - test 只跑一次，沒有用新規則重算，所以 test 的數字仍含這個洩漏，影響大小只能參考上面 val 的估計。
 7. **rtrain 和 val 的特徵分布不同**（rtrain 時間較早，使用者累積的歷史較短），排序模型在 rtrain 上學到的權重不一定最適合之後的時間。
-8. **同分時偏樂觀**：名次算法是「分數嚴格高於答案的候選數 + 1」，同分時答案排在同分候選前面（上一輪起都用這個算法）。test 有 33 題答案和其他候選同分；驗收 agent 改用悲觀算法重算，15 號最終方法的 R@10 從 42.2% 變成 42.1%，案例 `31f5142d6549` 的最終名次從 16 變成 20（見 `reports/personal_stage4_verify_round2_FAIL.md`）。
+8. **同分時偏樂觀**：名次算法是「分數嚴格高於答案的候選數 + 1」，同分時答案排在同分候選前面（上一輪起都用這個算法）。test 有 33 題答案和其他候選同分；驗收 agent 改用悲觀算法重算，15 號最終方法的 R@10 從 42.2% 變成 42.1%，案例 `31f5142d6549` 的最終名次從 16 變成 20（見 [reports/personal_stage4_verify_round2_FAIL.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/reports/personal_stage4_verify_round2_FAIL.md)）。
 9. **使用者沒傳過的貼圖仍然很難找**：最好的方法 R@100 只有 13–17%，最終方法前 10 名只有 5.1 / 6.3%。
 
 ## 8. 重現
@@ -229,4 +229,4 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 $env:PYTHONIOENCODING = "utf-8"; .venv/Scripts/python scripts/vec/personal_report.py > reports/personal_tables.md
 ```
 
-各階段的獨立驗收報告：`reports/personal_stage{0,1,2,3,4}_verify.md`。
+各階段的獨立驗收報告：`reports/personal_stage{0,1,2,3,4}_verify.md`，只保留在 [exp/sticker-recall 分支](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/tree/exp/sticker-recall/reports)，摘要見 [實驗紀錄](EXPERIMENT_LOG.md)。

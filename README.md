@@ -4,7 +4,7 @@ Telegram 遊戲群組裡，有人要回一張貼圖時，根據前文和他自�
 
 最終方法分兩層：先從使用者歷史、視覺相似的貼圖和群組熱門湊出 100 張候選，再用 LightGBM 重排。test 上 Recall@10 是 **42.2%（15 號）/ 53.5%（40 號）**，第 1 輪的混合方法是 25.7% / 32.7%。
 
-> 分支 `exp/sticker-recall` 是目前的工作分支。進度和待決定的事在 [PROGRESS.md](PROGRESS.md)，全部實驗的數字在 [RESULTS.md](RESULTS.md)。
+> 全部實驗的數字在 [RESULTS.md](RESULTS.md)，每一輪的計畫、事前定的判斷規則、結果和驗收經過在 [實驗紀錄](docs/EXPERIMENT_LOG.md)。原始的計畫、驗收標準、確認清單、32 份驗收報告和組員進度備忘保留在 [`exp/sticker-recall`](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/tree/exp/sticker-recall) 分支。
 
 ## 任務設定
 
@@ -165,25 +165,19 @@ nycu-data-mining-assignment-3-115-1/
 │   │   ├── train_questions.csv        # 排序模型的訓練題目
 │   │   └── test_run.log               # test 的執行紀錄；存在時 test 不能再跑
 │   └── materials/                     # 論文材料：成本、特徵重要度、錯誤分解、候選池敏感度
-├── reports/                           # 驗收報告、案例、圖表
-│   ├── <輪>_stage<N>_verify.md        # 各階段的驗收報告（vec_ / ctx_ / llm_ / personal_ / materials_）
-│   ├── *_roundN_FAIL.md               # 沒通過、修正後重驗的回合
-│   ├── vec_stage2_samples/            # 各模型的抽樣圖（圖找圖、文字找圖、近似重複）
+├── reports/                           # 案例、圖表、各輪的補充報告
+│   ├── vec_stage2_neardup*.md         # 第 1 輪：各模型的近似重複貼圖統計
 │   ├── domain_probe/                  # 用角色名字查貼圖的結果
 │   ├── ctx_clean_rules.md             # 第 2 輪的前文清理規則
+│   ├── ctx_examples.md                # 第 2 輪：前文找貼圖的例子
 │   ├── llm_query_pilot.md             # 第 3 輪試驗報告
 │   ├── personal_cases.md              # 第 4 輪的 6 個案例（圖在 personal_cases/）
 │   ├── personal_tables.md             # 第 4 輪結果報告的全部表格
 │   └── materials/                     # 流程圖、處理後實例、錯誤分解、候選池敏感度
-├── docs/                              # 每輪的文件，檔名 dm3_<輪>_<種類>.md
-│   ├── dm3_*_plan.md                  # 實驗前的執行計畫
-│   ├── dm3_*_acceptance.md            # 各階段的驗收標準
-│   ├── dm3_*_checklist.md             # 開始前的確認事項
-│   ├── dm3_*_result.md                # 結果報告（vector_recall / ctx_contrastive / personal / materials）
+├── docs/
+│   ├── EXPERIMENT_LOG.md              # 實驗紀錄：前期決策、每輪的規則和結果、驗收經過
+│   ├── dm3_*_result.md                # 各輪結果報告（vector_recall / ctx_contrastive / personal / materials）
 │   ├── dm3_data_analysis_summary.md   # 資料分析總覽
-│   ├── dm3_decision.md                # 方法決策紀錄
-│   ├── dm3_discussion_response.md     # 討論回應
-│   ├── dm3_embedding_model_options.md # 編碼器選項
 │   └── dm3_related_overlap.md         # 和相關研究的重疊分析
 ├── references/                        # 參考文獻
 │   ├── README.md                      # 每篇引用的查證狀態和來源
@@ -191,7 +185,6 @@ nycu-data-mining-assignment-3-115-1/
 ├── data/                              # （不在 repo）U-Sticker 原始檔、貼圖、幀、實驗快取，約 33 GB
 ├── models/                            # （不在 repo）預訓練模型、微調權重、排序模型，約 18 GB
 ├── embeddings/                        # （不在 repo）貼圖向量 <模型>_img.npy，約 279 MB
-├── PROGRESS.md                        # 進度、論文各節還缺什麼、要組員決定的事
 ├── RESULTS.md                         # 全部實驗的結果表
 ├── requirements-vec.txt               # Python 套件版本
 ├── .gitignore                         # 排除 data/、models/、embeddings/、.venv/
@@ -209,7 +202,7 @@ nycu-data-mining-assignment-3-115-1/
 | 第 4 輪：個人化召回和排序（最終方法） | [個人化結果](docs/dm3_personal_result.md) |
 | 論文補充：成本、特徵重要度、錯誤分解、流程圖、候選池敏感度 | [論文補充材料](docs/dm3_materials_result.md) |
 | 案例 | [個人化案例](reports/personal_cases.md)、[處理後實例](reports/materials/example.md) |
-| 方法怎麼決定的 | [決策紀錄](docs/dm3_decision.md)、[討論回應](docs/dm3_discussion_response.md) |
+| 方法怎麼決定的、每輪事前定的規則、驗收經過 | [實驗紀錄](docs/EXPERIMENT_LOG.md) |
 | 相關研究和重疊程度 | [dm3_related_overlap.md](docs/dm3_related_overlap.md)、[references/](references/README.md) |
 
 ## 引用

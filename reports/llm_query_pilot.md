@@ -1,6 +1,6 @@
 # LLM 產生檢索文字：試驗報告（階段 1，val 600 題）
 
-> 對應 [執行計畫](../docs/dm3_llm_query_plan.md) 階段 1。程式：`scripts/vec/llm_query.py`（生成與快取）、`scripts/vec/llm_pilot.py`（抽題、計分、範例、歷史重排檢查）。
+> 對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_llm_query_plan.md) 階段 1。程式：`scripts/vec/llm_query.py`（生成與快取）、`scripts/vec/llm_pilot.py`（抽題、計分、範例、歷史重排檢查）。
 > 數字來源：`analysis/llm_query/pilot_summary.csv`、`pilot_ranks_<版本>.csv`、`pilot_rerank_<版本>_max.csv`；LLM 輸出在 `analysis/llm_query/cache_<版本>.jsonl`；題目清單在 `analysis/llm_query/pilot_questions.csv`。
 
 ## 結論
@@ -140,7 +140,7 @@ Answer only with JSON: {"reaction": "<one short phrase>", "stickers": ["...", ".
 
 ### 15 號
 
-![](llm_query_pilot/g15.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/llm_query_pilot/g15.png)
 
 1. 類別 new，排名 2439，答案 `5962809612225745869.png`
    - 前文：`And er ‖ Holy crap ‖ Pray for me to get a cryo cup ‖ Chef needs catch ‖ Oh wait ‖ Lemme ‖ Let's farm together ‖ Do not ‖ I need a cup too ‖ I have seen enough`
@@ -185,7 +185,7 @@ Answer only with JSON: {"reaction": "<one short phrase>", "stickers": ["...", ".
 
 ### 40 號
 
-![](llm_query_pilot/g40.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/llm_query_pilot/g40.png)
 
 1. 類別 common，排名 2366，答案 `1307127503596290063.png`
    - 前文：`Why U not inside mpl and get banned instead ‖ Ur acc 2268 which mpl player UK ‖ Lol idiot one I pity his parents ‖ Ask them come out voice for U ‖ You say you beat them in stars yes but skill? ‖ I think his parents gonna disown him ‖ Clap guys ‖ Clap for him ‖ Haha buy acc ‖ U buy the account?`

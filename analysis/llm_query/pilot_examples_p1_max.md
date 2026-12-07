@@ -1,6 +1,6 @@
 ### 15 號
 
-![](llm_query_pilot/g15.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/llm_query_pilot/g15.png)
 
 1. 類別 new，排名 965，答案 `5962809612225745869.png`
    - 前文：`And er ‖ Holy crap ‖ Pray for me to get a cryo cup ‖ Chef needs catch ‖ Oh wait ‖ Lemme ‖ Let's farm together ‖ Do not ‖ I need a cup too ‖ I have seen enough`
@@ -45,7 +45,7 @@
 
 ### 40 號
 
-![](llm_query_pilot/g40.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/llm_query_pilot/g40.png)
 
 1. 類別 common，排名 3222，答案 `1307127503596290063.png`
    - 前文：`Why U not inside mpl and get banned instead ‖ Ur acc 2268 which mpl player UK ‖ Lol idiot one I pity his parents ‖ Ask them come out voice for U ‖ You say you beat them in stars yes but skill? ‖ I think his parents gonna disown him ‖ Clap guys ‖ Clap for him ‖ Haha buy acc ‖ U buy the account?`

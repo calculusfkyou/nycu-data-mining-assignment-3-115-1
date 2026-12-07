@@ -1,6 +1,6 @@
 # 對話找貼圖（V1）對比學習微調：結果（2026-11-30）
 
-> 對應 [執行計畫](dm3_ctx_contrastive_plan.md)。各階段驗收報告在 `reports/ctx_stage*_verify.md`。
+> 對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_ctx_contrastive_plan.md)。各階段驗收報告在 `reports/ctx_stage*_verify.md`。
 > 數字來源：`analysis/vector_recall/<版本>/{val,test}_summary.csv`，版本有 `siglip2-ctx-L0`、`siglip2-ctx-L1`、`siglip2-ctx-L2`；上一輪 SigLIP 2 的數字來自 `analysis/vector_recall/siglip2-so400m-patch14-384/`。
 > **狀態：全部完成。** 參數只在 val 上調，固定在 `configs/vec_recall_siglip2-ctx-L1.json` 後，test 只跑一次（`analysis/vector_recall/siglip2-ctx-L1/test_run.log`）。
 
@@ -148,4 +148,4 @@ L1 推出的貼圖平均被用過的次數是零樣本的 5.8–16.9 倍，而�
 
 ## 8. 可追溯性說明
 
-`scripts/vec/train_ctx.py` 在 L1、L2 訓練完之後改過一次（19:37），只在 val 計算的函式加上 `@torch.no_grad()`（階段 1 驗收建議）。這不影響訓練或數字，但目前檔案和產生權重的版本差這一行。各階段驗收報告在 `reports/ctx_stage0_verify.md`～`ctx_stage3_verify.md`。
+`scripts/vec/train_ctx.py` 在 L1、L2 訓練完之後改過一次（19:37），只在 val 計算的函式加上 `@torch.no_grad()`（階段 1 驗收建議）。這不影響訓練或數字，但目前檔案和產生權重的版本差這一行。各階段驗收報告 `reports/ctx_stage0_verify.md`～`ctx_stage3_verify.md` 只保留在 [exp/sticker-recall 分支](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/tree/exp/sticker-recall/reports)，摘要見 [實驗紀錄](EXPERIMENT_LOG.md)。

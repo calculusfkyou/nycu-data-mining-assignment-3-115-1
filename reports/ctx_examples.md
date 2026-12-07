@@ -4,7 +4,7 @@
 
 ## 15 號（test 中 L1 的 V1 命中 58 題，抽 10 題）
 
-![](ctx_examples/g15.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/ctx_examples/g15.png)
 
 1. 類別 common，L1 排名 79，答案 `5827990086293131006.png`，答案在前 5 名：否
    - 清理後前文：`BRB AM AFK GUYSS Sanya🌿 is now away! Tato have more hp than my hp build Zhongli nilou tenacity artifacts stolen i dont even have genshin Smoking is not good`
@@ -29,7 +29,7 @@
 
 ## 40 號（test 中 L1 的 V1 命中 57 題，抽 10 題）
 
-![](ctx_examples/g40.png)
+![](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/raw/exp/sticker-recall/reports/ctx_examples/g40.png)
 
 1. 類別 common，L1 排名 4，答案 `6327935622556156902.webm`，答案在前 5 名：是
    - 清理後前文：`-1 mh rg lf mh rg Rank lfg legend need acc skin 200+`

@@ -1,6 +1,6 @@
 # 圖片向量召回程式
 
-對應 [執行計畫](../../docs/dm3_vector_recall_plan.md)。所有指令都在 `work3/` 底下執行。
+對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_vector_recall_plan.md)。所有指令都在 `work3/` 底下執行。
 
 ## 環境
 
@@ -44,7 +44,7 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 
 ## 對話找貼圖（V1）對比學習微調
 
-對應 [執行計畫](../../docs/dm3_ctx_contrastive_plan.md)。圖片向量沿用 SigLIP 2 的 `embeddings/siglip2-so400m-patch14-384_img.npy`，只訓練文字端。前文清理規則在 `ctx_clean.py`，訓練和評估共用。
+對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_ctx_contrastive_plan.md)。圖片向量沿用 SigLIP 2 的 `embeddings/siglip2-so400m-patch14-384_img.npy`，只訓練文字端。前文清理規則在 `ctx_clean.py`，訓練和評估共用。
 
 | 步驟 | 指令 | 產出 |
 |---|---|---|
@@ -58,7 +58,7 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 
 ## 個人化召回與排序
 
-對應 [執行計畫](../../docs/dm3_personal_plan.md)、[結果報告](../../docs/dm3_personal_result.md)。圖片向量沿用 SigLIP 2，L1 前文向量用 `models/ctx_ft/L1/` 的權重；需要 LightGBM（已列在 `requirements-vec.txt`）。
+對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_personal_plan.md)、[結果報告](../../docs/dm3_personal_result.md)。圖片向量沿用 SigLIP 2，L1 前文向量用 `models/ctx_ft/L1/` 的權重；需要 LightGBM（已列在 `requirements-vec.txt`）。
 
 | 步驟 | 指令 | 產出 |
 |---|---|---|
@@ -75,7 +75,7 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 
 ## 論文補充材料
 
-對應 [執行計畫](../../docs/dm3_materials_plan.md)、[結果報告](../../docs/dm3_materials_result.md)。只讀已存的模型和結果，不改 `configs/`、`models/`、`analysis/personal/`，test 不重跑。輸出在 `analysis/materials/`、`reports/materials/`，暫存在 `data/materials/`。
+對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_materials_plan.md)、[結果報告](../../docs/dm3_materials_result.md)。只讀已存的模型和結果，不改 `configs/`、`models/`、`analysis/personal/`，test 不重跑。輸出在 `analysis/materials/`、`reports/materials/`，暫存在 `data/materials/`。
 
 | 材料 | 指令 | 產出 |
 |---|---|---|

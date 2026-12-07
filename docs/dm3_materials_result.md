@@ -1,6 +1,6 @@
 # 論文補充材料：結果
 
-> 對應 [計畫](dm3_materials_plan.md)、[驗收標準](dm3_materials_acceptance.md)、[確認清單](dm3_materials_checklist.md)。
+> 對應 [計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_materials_plan.md)、[驗收標準](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_materials_acceptance.md)、[確認清單](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_materials_checklist.md)。
 > 這一輪只補材料，沒有改任何已有的模型、設定和結果，test 沒有重跑。數字主要來自 `analysis/materials/` 的 csv 和 json（產生指令見 [scripts/vec/README.md](../scripts/vec/README.md)）；引用其他檔案的數字會在該處註明出處。
 > 召回、命中和錯誤類別的百分比都是「題目比例 × 100」，四捨五入到小數 1 位；gain 佔比和候選比例另外註明。
 
@@ -115,10 +115,10 @@
 
 | 階段 | 報告 | 結果 |
 |---|---|---|
-| 1（M2、M3） | `reports/materials_stage1_verify.md` | PASS（第 2 次；第 1 次 FAIL 保留） |
-| 2（M1） | `reports/materials_stage2_verify.md` | PASS（第 3 次；前兩次 FAIL 保留） |
-| 3（M4、M5、M6） | `reports/materials_stage3_verify.md` | PASS；驗收後依建議修了流程圖和說明文字，資料檔不變 |
-| 4（本報告、repo 同步） | `reports/materials_stage4_verify.md` | PASS（第 4 次；前三次 FAIL 保留）；驗收後依建議改了兩句說明 |
+| 1（M2、M3） | [reports/materials_stage1_verify.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/reports/materials_stage1_verify.md) | PASS（第 2 次；第 1 次 FAIL 保留） |
+| 2（M1） | [reports/materials_stage2_verify.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/reports/materials_stage2_verify.md) | PASS（第 3 次；前兩次 FAIL 保留） |
+| 3（M4、M5、M6） | [reports/materials_stage3_verify.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/reports/materials_stage3_verify.md) | PASS；驗收後依建議修了流程圖和說明文字，資料檔不變 |
+| 4（本報告、repo 同步） | [reports/materials_stage4_verify.md](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/reports/materials_stage4_verify.md) | PASS（第 4 次；前三次 FAIL 保留）；驗收後依建議改了兩句說明 |
 
 ## 還沒做的事
 

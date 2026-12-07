@@ -4,7 +4,7 @@
 
 > **後續（對比學習微調 V1）**：用 train 期的「前文 → 貼圖」訓練 SigLIP 2 文字端後，V1 只在常見貼圖上進步，新貼圖還是推不出來（test 只有隨機的 1.0–1.3 倍），混合方法也沒有變好。詳見 [對比學習微調結果](dm3_ctx_contrastive_result.md)。
 
-> 對應 [執行計畫](dm3_vector_recall_plan.md) 階段 0–4。各階段的驗收報告在 `reports/vec_stage*_verify.md`。
+> 對應 [執行計畫](https://github.com/calculusfkyou/nycu-data-mining-assignment-3-115-1/blob/exp/sticker-recall/docs/dm3_vector_recall_plan.md) 階段 0–4。各階段的驗收報告在 `reports/vec_stage*_verify.md`。
 > 數字來源：`analysis/vector_recall/{val,test}_summary.csv`。參數只在 val 上調好，固定在 `configs/vec_recall.json` 後，test 只跑了一次（`analysis/vector_recall/test_run.log`）。
 
 ## 一句話結論

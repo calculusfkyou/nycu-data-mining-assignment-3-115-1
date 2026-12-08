@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Extra material for the paper (dm3_materials_plan.md). Reads saved results; never touches configs/, models/rerank/
-or analysis/personal/, and never runs test.
+or analysis/personal/. Only `pool_test` touches test: frozen models on the restricted pool, run once after review.
 
 Usage (from work3/; cost/example/pool need HF_HOME=models HF_HUB_OFFLINE=1):
   .venv/Scripts/python scripts/vec/materials.py importance   # M2 LightGBM gain/split per feature and group
@@ -11,6 +11,7 @@ Usage (from work3/; cost/example/pool need HF_HOME=models HF_HUB_OFFLINE=1):
   .venv/Scripts/python scripts/vec/materials.py example      # M5 one processed val question, main method and baselines
   .venv/Scripts/python scripts/vec/materials.py pool         # M6 candidate pool restricted to stickers already seen (val only)
   .venv/Scripts/python scripts/vec/materials.py pool_report  # M6 report only, from the saved csv
+  .venv/Scripts/python scripts/vec/materials.py pool_test    # M6 on test, once (refuses if pool_sensitivity_test.csv exists)
 Outputs: analysis/materials/, reports/materials/, scratch in data/materials/.
 """
 import csv, json, math, sys
@@ -427,12 +428,12 @@ def pipeline():
 
 
 # ---------------------------------------------------------------- shared for M5 / M6
-def val_data():
+def val_data(split='val'):
     import torch
     P = torch.from_numpy(np.load(pp.rv.EMB / f'{pp.SIG_TAG}_img.npy')).cuda()
-    data = pp.load_split('val', P)
+    data = pp.load_split(split, P)
     for g, d in data.items():
-        d['T'] = torch.from_numpy(np.load(pp.CACHE / f'ctx_siglip2_N{pp.SIG_CFG["N"]}_val_g{g}.npy')).cuda()
+        d['T'] = torch.from_numpy(np.load(pp.CACHE / f'ctx_siglip2_N{pp.SIG_CFG["N"]}_{split}_g{g}.npy')).cuda()
     return data
 
 
@@ -570,14 +571,14 @@ def example():
 
 
 # ---------------------------------------------------------------- M6
-def pool_check():
-    """Val only: candidate pool = stickers already sent in the group before the question vs. the full pool."""
+def pool_check(split='val'):
+    """Candidate pool = stickers already sent in the group before the question vs. the full pool."""
     import torch
     import recall_vec as rv
     cfg = json.loads(pp.CONFIG.read_text(encoding='utf-8'))
     s1, s2 = cfg['stage1'], cfg['stage2']
     N, H, h, v2, p = (pp.SIG_CFG[k] for k in ('N', 'H', 'h', 'v2', 'p'))
-    data = val_data()
+    data = val_data(split)
     res, sizes = [], []
     ranks = {mode: {g: {} for g in pp.GROUPS} for mode in ('full', 'seen')}
     allowed_n = {g: [] for g in pp.GROUPS}
@@ -620,12 +621,12 @@ def pool_check():
     saved_feats = rr.FEATS
     for mode in ('full', 'seen'):
         # own subfolder: keeps the M1 cost-check copies in data/materials untouched
-        rr.FEATS = saved_feats if mode == 'full' else TMP / 'seenpool'
+        rr.FEATS = saved_feats if mode == 'full' else TMP / ('seenpool' if split == 'val' else f'seenpool_{split}')
         try:
             if mode == 'seen':
                 rr.FEATS.mkdir(parents=True, exist_ok=True)
-                rr.features('val', keep=seen_mask)
-            X, y, qid, meta = rr.load('val')
+                rr.features(split, keep=seen_mask)
+            X, y, qid, meta = rr.load(split)
         finally:
             rr.FEATS = saved_feats
         r_ = rr.ranks_from_scores(m['model'].predict(X), qid, y, meta)
@@ -636,14 +637,19 @@ def pool_check():
             assert [meta[idx[r['mid']]]['r100_dplus'] for r in data[g]['rows']] == ranks[mode][g]['D+'][1]  # same D+ as above
     # metrics, with the full-pool row checked against the saved val results
     ref = {}
-    for f, key in (('baselines_val', 'method'), ('val_visual', 'method'), ('val_Dplus', 'method')):
-        for x in csv.DictReader(open(pp.OUT / f'{f}.csv', encoding='utf-8')):
-            ref[(x[key], int(x['group']), x['category'])] = x
-    s3 = cfg['stage3']
-    for x in csv.DictReader(open(pp.OUT / 'rerank_val.csv', encoding='utf-8')):
-        if x['model'] == s3['model'] and x['params'] == s3['params']:
-            ref[('final', int(x['group']), x['category'])] = x
-    refname = {'V2': 'V2', 'V2-k': f"V2-k|{s2['k_max']}", 'D_mixed': 'D_mixed', 'D+': 'D+', 'final': 'final'}
+    if split == 'val':
+        for f, key in (('baselines_val', 'method'), ('val_visual', 'method'), ('val_Dplus', 'method')):
+            for x in csv.DictReader(open(pp.OUT / f'{f}.csv', encoding='utf-8')):
+                ref[(x[key], int(x['group']), x['category'])] = x
+        s3 = cfg['stage3']
+        for x in csv.DictReader(open(pp.OUT / 'rerank_val.csv', encoding='utf-8')):
+            if x['model'] == s3['model'] and x['params'] == s3['params']:
+                ref[('final', int(x['group']), x['category'])] = x
+        refname = {'V2': 'V2', 'V2-k': f"V2-k|{s2['k_max']}", 'D_mixed': 'D_mixed', 'D+': 'D+', 'final': 'final'}
+    else:  # the single test run's results
+        for x in csv.DictReader(open(pp.OUT / 'test_summary.csv', encoding='utf-8')):
+            ref[(x['method'], int(x['group']), x['category'])] = x
+        refname = {m: m for m in ('V2', 'V2-k', 'D_mixed', 'D+', 'final')}
     for g in pp.GROUPS:
         rows = data[g]['rows']
         for cat in ('all', 'new_to_user', 'answerable'):
@@ -658,23 +664,71 @@ def pool_check():
                         assert all(abs(float(o[mt]) - row[mt]) < 1e-4 for mt in ('R@10', 'R@100', 'NDCG@10', 'MRR')), (row, dict(o))
                     res.append(row)
         sizes.append(dict(group=g, n=len(rows), full_pool=len(data[g]['names']), mean_seen_pool=round(float(np.mean(allowed_n[g])), 1),
-                          min_seen_pool=min(allowed_n[g]), unanswerable=sum(r['cat'] == 'new' for r in rows)))
-    pp.write_csv(OUT / 'pool_sensitivity_val.csv', res)
-    pp.write_csv(OUT / 'pool_size_val.csv', sizes)
-    pool_report()
+                          min_seen_pool=min(allowed_n[g]), unanswerable=sum(r['cat'] == 'new' for r in rows),
+                          random_seen_R10=round(float(np.mean([10 / n for n in allowed_n[g]])), 4),
+                          random_seen_R100=round(float(np.mean([min(100, n) / n for n in allowed_n[g]])), 4)))
+    pp.write_csv(OUT / f'pool_sensitivity_{split}.csv', res)
+    pp.write_csv(OUT / f'pool_size_{split}.csv', sizes)
+    if split == 'test':
+        pool_test_boot(data, ranks)
+    pool_report(split)
 
 
-def pool_report():
-    """pool_sensitivity.md from the two csv files (no GPU)."""
-    num = lambda x: {k: (float(v) if k in ('R@10', 'R@100', 'NDCG@10', 'MRR', 'mean_seen_pool') else int(v) if k not in ('pool', 'method', 'category') else v)
-                     for k, v in x.items()}
-    res = [num(x) for x in csv.DictReader(open(OUT / 'pool_sensitivity_val.csv', encoding='utf-8'))]
-    sizes = [num(x) for x in csv.DictReader(open(OUT / 'pool_size_val.csv', encoding='utf-8'))]
+def pool_test_boot(data, ranks):
+    """Per-question ranks on both pools and paired bootstrap CIs (same function and seed as personal_test.py)."""
+    from personal_test import bootstrap
+    base = {x['message_id']: x for x in csv.DictReader(open(pp.OUT / 'test_ranks_final.csv', encoding='utf-8'))}
+    q = []
+    for g in pp.GROUPS:
+        for k, r in enumerate(data[g]['rows']):
+            b = base[r['mid']]
+            x = dict(group=g, message_id=r['mid'], user=r['user'], new_to_user=int(r['new_user']))
+            src = {'A_id': (int(b['A_id_r10']), int(b['A_id_r100'])), 'A+': (int(b['A+_r10']), int(b['A+_r100']))}  # history + popular: pool-free
+            for mode in ('full', 'seen'):
+                for meth, (a10, a100) in ranks[mode][g].items():
+                    src[f'{meth}_{mode}'] = (a10[k], a100[k])
+            for name, (a10, a100) in src.items():
+                x[f'{name}_r10'], x[f'{name}_r100'] = a10, a100
+                for mt, v in zip(('R@10', 'R@100', 'NDCG@10', 'MRR'), pp.metrics(a10, a100)):
+                    x[f'{name}:{mt}'] = float(v)
+            assert x['final_full_r10'] == int(b['final_r10']) and x['D+_full_r100'] == int(b['D+_r100'])  # same questions, same ranks
+            q.append(x)
+    pp.write_csv(OUT / 'pool_ranks_test.csv', [{k: v for k, v in x.items() if ':' not in k} for x in q])
+    ref = {(int(x['group']), x['a'], x['b'], x['category'], x['metric']): x
+           for x in csv.DictReader(open(pp.OUT / 'test_bootstrap.csv', encoding='utf-8'))}
+    boot = []
+    for g in pp.GROUPS:
+        qg = [x for x in q if x['group'] == g]
+        for a, b, cat, mt in (('final_full', 'A_id', 'all', 'R@10'), ('final_full', 'D+_full', 'all', 'R@10'),
+                              ('final_seen', 'A_id', 'all', 'R@10'), ('final_seen', 'A_id', 'all', 'NDCG@10'),
+                              ('final_seen', 'A+', 'all', 'R@10'), ('final_seen', 'A+', 'all', 'NDCG@10'),
+                              ('final_seen', 'D+_seen', 'all', 'R@10'), ('D+_seen', 'D_mixed_seen', 'all', 'R@10'),
+                              ('V2-k_seen', 'V2_seen', 'new_to_user', 'R@100')):
+            diff, lo, hi = bootstrap(qg, a, b, mt, cat)
+            boot.append(dict(group=g, a=a, b=b, category=cat, metric=mt, diff=round(diff, 4), ci_low=round(lo, 4),
+                             ci_high=round(hi, 4), significant=int(lo > 0 or hi < 0)))
+            if a.endswith('_full'):  # must reproduce the single test run's CI
+                o = ref[(g, a[:-5], b[:-5] if b.endswith('_full') else b, cat, mt)]
+                assert all(abs(float(o[c]) - boot[-1][c]) < 1e-4 for c in ('diff', 'ci_low', 'ci_high')), (boot[-1], dict(o))
+    pp.write_csv(OUT / 'pool_bootstrap_test.csv', boot)
+
+
+def pool_report(split='val'):
+    """pool_sensitivity(_test).md from the csv files (no GPU)."""
+    num = lambda x: {k: (float(v) if k in ('R@10', 'R@100', 'NDCG@10', 'MRR', 'mean_seen_pool', 'random_seen_R10', 'random_seen_R100')
+                         else int(v) if k not in ('pool', 'method', 'category') else v) for k, v in x.items()}
+    res = [num(x) for x in csv.DictReader(open(OUT / f'pool_sensitivity_{split}.csv', encoding='utf-8'))]
+    sizes = [num(x) for x in csv.DictReader(open(OUT / f'pool_size_{split}.csv', encoding='utf-8'))]
     get = lambda g, pool, meth, cat: next(x for x in res if x['group'] == g and x['pool'] == pool and x['method'] == meth and x['category'] == cat)
     md = ['# 候選池敏感度（只在 val）', '',
           '> 由 `scripts/vec/materials.py pool` 產生，test 沒有用到。full = 原本的候選池（群組整段期間出現過、有圖片向量的貼圖）；'
           'seen = 只保留出題當下群組已經有人傳過的貼圖（事件順序）。排序模型沒有重新訓練，只用新的候選重算特徵後再預測。'
-          'full 那一列和 `analysis/personal/` 的 val 數字逐一比對過（程式內 assert）。', '']
+          'full 那一列和 `analysis/personal/` 的 val 數字逐一比對過（程式內 assert）。', ''] if split == 'val' else \
+         ['# 候選池敏感度（test，評審後補跑一次）', '',
+          '> 由 `scripts/vec/materials.py pool_test` 產生。設定、模型都是凍結的（configs/personal.json、models/rerank/reranker.pkl），'
+          '沒有用這次結果選任何東西。full = 原本的候選池；seen = 只保留出題當下群組已經有人傳過的貼圖（事件順序）。'
+          'full 那一列和 `analysis/personal/test_summary.csv`、`test_bootstrap.csv` 逐一比對過（程式內 assert）。'
+          'A、A+、UserFreq、MostPop 的候選只來自使用者歷史和出題前一個月的熱門，兩種池結果相同。', '']
     for g in pp.GROUPS:
         ps = next(x for x in sizes if x['group'] == g)
         md += [f"## {g} 號（{ps['n']} 題；候選池 {ps['full_pool']} 張 → 平均 {ps['mean_seen_pool']} 張；答案是群組第一次出現、seen 規則下答不到的 {ps['unanswerable']} 題）", '',
@@ -687,6 +741,16 @@ def pool_report():
         md.append('')
     md.append('類別：all = 全部題目；new_to_user = 使用者沒傳過的答案；answerable = 答案出題前在群組出現過，也就是 seen 規則下理論上答得到的題目'
               '（不是「答案在候選清單裡」）。')
+    if split == 'test':
+        md += ['', 'seen 池的 Random：' + '；'.join(f"{x['group']} 號 R@10 {pct(x['random_seen_R10'])}、R@100 {pct(x['random_seen_R100'])}" for x in sizes) + '。',
+               '', '## Paired bootstrap（使用者層級，1,000 次，seed 0，和 personal_test.py 相同）', '',
+               '| 群組 | 比較 | 類別 | 指標 | 差（百分點） | 95% CI |', '|---|---|---|---|---|---|']
+        for x in csv.DictReader(open(OUT / 'pool_bootstrap_test.csv', encoding='utf-8')):
+            md.append(f"| {x['group']} | {x['a']} vs. {x['b']} | {x['category']} | {x['metric']} | {100 * float(x['diff']):+.1f} | "
+                      f"[{100 * float(x['ci_low']):.1f}, {100 * float(x['ci_high']):.1f}] |")
+        (REP / 'pool_sensitivity_test.md').write_text('\n'.join(md), encoding='utf-8')
+        print('wrote', REP / 'pool_sensitivity_test.md')
+        return
     md += ['', '## 結論', '',
            '- 最終方法的 R@10：' + '；'.join(f"{g} 號 {pct(get(g, 'full', 'final', 'all')['R@10'])} → {pct(get(g, 'seen', 'final', 'all')['R@10'])}"
                                        f"（answerable {pct(get(g, 'full', 'final', 'answerable')['R@10'])} → {pct(get(g, 'seen', 'final', 'answerable')['R@10'])}）"
@@ -696,6 +760,12 @@ def pool_report():
     print('wrote', REP / 'pool_sensitivity.md')
 
 
+def pool_test():
+    if (OUT / 'pool_sensitivity_test.csv').exists():
+        raise SystemExit('restricted-pool test already run once; refusing to run again')
+    pool_check('test')
+
+
 if __name__ == '__main__':
     {'importance': importance, 'errors': errors, 'cost': cost, 'cost_summary': cost_summary, 'pipeline': pipeline, 'example': example,
-     'pool': pool_check, 'pool_report': pool_report}[sys.argv[1]]()
+     'pool': pool_check, 'pool_report': pool_report, 'pool_test': pool_test}[sys.argv[1]]()

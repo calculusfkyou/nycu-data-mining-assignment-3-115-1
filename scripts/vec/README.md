@@ -85,5 +85,6 @@ $env:HF_HOME = "D:/dataMining/work3/models"; $env:HF_HUB_OFFLINE = "1"
 | M4 流程圖 | `.venv/Scripts/python scripts/vec/materials.py pipeline` | `reports/materials/pipeline.{png,svg}` |
 | M5 處理後實例 | `.venv/Scripts/python scripts/vec/materials.py example` | `reports/materials/example.md`、`example_*.png`、`analysis/materials/example.json` |
 | M6 候選池敏感度（只在 val） | `.venv/Scripts/python scripts/vec/materials.py pool`（只重寫報告：`materials.py pool_report`） | `analysis/materials/pool_sensitivity_val.csv`、`pool_size_val.csv`、`reports/materials/pool_sensitivity.md`、`data/materials/seenpool/` |
+| 受限候選池 test（評審後補跑，只跑一次） | `.venv/Scripts/python scripts/vec/materials.py pool_test`（結果檔已存在時拒絕執行） | `analysis/materials/pool_{sensitivity,size,ranks,bootstrap}_test.csv`、`pool_test_run.log`、`reports/materials/pool_sensitivity_test.md`、`data/materials/seenpool_test/` |
 
 cost、example、pool 要設 `HF_HOME=models HF_HUB_OFFLINE=1`；輸出含中文時加 `PYTHONIOENCODING=utf-8`。`rerank.py` 的 `dplus` / `features` 多了預設為 None 的 `keep` 參數（M6 用來限制候選池），不傳時行為不變。

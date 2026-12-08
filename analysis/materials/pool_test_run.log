@@ -1,0 +1,6 @@
+test questions 2525 rows 252500 answer in candidates 0.5137
+wrote analysis\materials\pool_sensitivity_test.csv 60 rows
+wrote analysis\materials\pool_size_test.csv 2 rows
+wrote analysis\materials\pool_ranks_test.csv 2525 rows
+wrote analysis\materials\pool_bootstrap_test.csv 18 rows
+wrote reports\materials\pool_sensitivity_test.md

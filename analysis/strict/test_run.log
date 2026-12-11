@@ -1,0 +1,4 @@
+test run started 2026-12-12T00:12:59, finished 2026-12-12T00:14:09
+config {"stage1": {"tau": 30, "h": 100, "v2": 60, "p": 10, "d_a_plus_recall100_avg": 0.1837, "d_baseline_recall100_avg": 0.1683, "adopt_a_plus": true, "tuned_on": "val"}, "stage2": {"k_max": 5, "v2k_new_to_user_r100": 0.0187, "v2_new_to_user_r100": 0.0177, "adopt_v2k": true, "fusion_ctx": "L1", "fusion_lambda": 1, "fusion_gain": 0.0099, "ctx_helps": false, "d_plus_route": "F", "h": 100, "v2": 60, "p": 10, "d_plus_recall100_avg": 0.1904, "history": "A+", "tau": 30, "tuned_on": "val"}, "stage3": {"model": "(b) logreg", "params": "l2=0.001", "val_ndcg10_avg": 0.0877, "dplus_order_ndcg10_avg": 0.0867, "adopt_reranker": true, "model_file": "models\\strict\\reranker.pkl", "train_split": "rtrain", "tuned_on": "val"}}
+S alpha 1
+reranker (b) logreg l2=0.001

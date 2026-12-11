@@ -1,0 +1,10 @@
+strict run ['stage2'] at 2026-12-11T23:49:45
+wrote analysis\strict\val_visual.csv 1764 rows
+wrote analysis\strict\val_visual_ranks.csv 2659 rows
+route V2 done
+route V2-k done
+route F done
+wrote analysis\strict\val_Dplus_tuning.csv 630 rows
+wrote analysis\strict\val_Dplus.csv 28 rows
+wrote analysis\strict\val_Dplus_ranks.csv 2659 rows
+stage 2: {'k_max': 5, 'v2k_new_to_user_r100': 0.0187, 'v2_new_to_user_r100': 0.0177, 'adopt_v2k': True, 'fusion_ctx': 'L1', 'fusion_lambda': 1, 'fusion_gain': 0.0099, 'ctx_helps': False, 'd_plus_route': 'F', 'h': 100, 'v2': 60, 'p': 10, 'd_plus_recall100_avg': 0.1904, 'history': 'A+', 'tau': 30, 'tuned_on': 'val'}

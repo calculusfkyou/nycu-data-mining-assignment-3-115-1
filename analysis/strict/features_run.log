@@ -1,0 +1,9 @@
+strict run ['features', 'val', 'rtrain'] at 2026-12-11T23:55:15
+strict D+ (route F) reproduces val_Dplus_ranks.csv for 2659 questions
+val questions 2659 rows 265900 answer in candidates 0.1929
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+D:\dataMining\work3\scripts\vec\encoders.py:99: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:836.)
+  self.logit_scale_init = float(self.model.logit_scale.exp())
+rtrain questions 2791 rows 279100 answer in candidates 0.1795

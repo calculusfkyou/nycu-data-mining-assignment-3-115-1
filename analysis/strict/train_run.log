@@ -1,0 +1,18 @@
+strict run ['train'] at 2026-12-12T00:01:46
+(b) logreg l2=0.0001 val NDCG@10 avg 0.0867
+(b) logreg l2=0.001 val NDCG@10 avg 0.0877
+(b) logreg l2=0.01 val NDCG@10 avg 0.0867
+(b) logreg l2=0.1 val NDCG@10 avg 0.0854
+(c) lightgbm leaves=15,trees=100 val NDCG@10 avg 0.0842
+(c) lightgbm leaves=15,trees=300 val NDCG@10 avg 0.0809
+(c) lightgbm leaves=31,trees=100 val NDCG@10 avg 0.0833
+(c) lightgbm leaves=31,trees=300 val NDCG@10 avg 0.0801
+wrote analysis\strict\rerank_val.csv 36 rows
+wrote analysis\strict\rerank_val_ranks.csv 2659 rows
+ablation drop id 0.0861
+ablation drop group 0.0847
+ablation drop visual 0.0876
+ablation drop ctx 0.0875
+ablation drop other 0.0855
+wrote analysis\strict\ablation_val.csv 24 rows
+stage 3: {'model': '(b) logreg', 'params': 'l2=0.001', 'val_ndcg10_avg': 0.0877, 'dplus_order_ndcg10_avg': 0.0867, 'adopt_reranker': True, 'model_file': 'models\\strict\\reranker.pkl', 'train_split': 'rtrain', 'tuned_on': 'val'}

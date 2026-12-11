@@ -1,0 +1,10 @@
+strict run ['test'] at 2026-12-12T00:12:52
+wrote analysis\strict\test_ranks_g15.csv 1214 rows
+wrote analysis\strict\test_ranks_g40.csv 1311 rows
+wrote analysis\strict\baselines_test.csv 70 rows
+test questions 2525 rows 252500 answer in candidates 0.1727
+wrote analysis\strict\test_summary.csv 392 rows
+wrote analysis\strict\test_ranks_final.csv 2525 rows
+wrote analysis\strict\test_bootstrap.csv 96 rows
+wrote analysis\strict\test_cost.csv 4 rows
+test done 2525 questions
